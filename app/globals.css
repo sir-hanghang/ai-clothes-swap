@@ -474,3 +474,22 @@
   color: var(--text-muted);
   font-size: 0.8125rem;
 }
+
+/* The pricing page's plan tools under the cards: restore a purchase by
+   signing in with the receipt email, open the billing portal. */
+.ss-plan-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  color: #6b5b60;
+}
+
+/* The visitor's plan inside the tool: tier and cloud try-ons left. */
+.tryon-plan-chip {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b5b60;
+}
