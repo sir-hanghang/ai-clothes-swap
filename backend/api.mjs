@@ -415,6 +415,28 @@ async function handlePayPlan(request, env) {
   });
 }
 
+// GET /api/pay/status: one JSON answer about the payment setup, as
+// owner-accounts.md defines it — whether the key this environment's checkout
+// charges with is bound, its mode read from the key itself, this project's id
+// and the product ids tagged shipsite_project_id for this site. No key means
+// keysBound:false, mode "test" and no products: nothing can be charged.
+async function handlePayStatus(request, env) {
+  const key = paymentSecretKey(env);
+  const boundKey = typeof key === "string" ? key : "";
+  const keysBound = boundKey.length > 0;
+  const mode = /^s?[kr]_live_/.test(boundKey) ? "live" : "test";
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "");
+  const products = {};
+  if (keysBound) {
+    const listed = await stripeRequest(boundKey, "products?active=true&limit=100");
+    for (const product of listed.data?.data ?? []) {
+      const tier = product?.metadata?.shipsite_tier_id ?? "";
+      if (product?.metadata?.shipsite_project_id === project && tier) products[tier] = product.id;
+    }
+  }
+  return json({ keysBound, mode, project, products });
+}
+
 // ── contact ─────────────────────────────────────────────────────────────
 
 async function handleContact(request, env) {
@@ -471,6 +493,7 @@ export async function handleApiRequest(request, env) {
     case "GET /api/pay/return": return handlePayReturn(request, env, url);
     case "POST /api/pay/webhook": return handleWebhook(request, env);
     case "GET /api/pay/plan": return handlePayPlan(request, env);
+    case "GET /api/pay/status": return handlePayStatus(request, env);
     case "GET /api/pay/portal": return handlePortal(request, env);
     case "POST /api/_site/contact": return handleContact(request, env);
     case "POST /api/_site/events": return handleEventsPost(request);
