@@ -71,7 +71,8 @@
               "Price",
               "$0",
               "$9/mo ($90/yr)",
-              "$19/mo ($200/yr)"
+              "$19/mo ($200/yr)",
+              "$6 once"
             ],
             "status": "working",
             "recordKey": "price-row"
@@ -81,7 +82,8 @@
               "Speed",
               "A few minutes on your device",
               "About 15 seconds",
-              "About 15 seconds, priority queue"
+              "About 15 seconds, priority queue",
+              "About 15 seconds"
             ],
             "status": "working",
             "recordKey": "speed-row"
@@ -91,7 +93,8 @@
               "Cloud try-ons",
               "None",
               "40 a month",
-              "100 a month"
+              "100 a month",
+              "20 total, never expire"
             ],
             "status": "working",
             "recordKey": "quota-row"
@@ -101,7 +104,8 @@
               "Hi-res export (1080px+)",
               "No",
               "No",
-              "Yes"
+              "Yes",
+              "No"
             ],
             "status": "working",
             "recordKey": "hires-row"
@@ -111,7 +115,8 @@
               "Renews",
               "Never",
               "Monthly or yearly",
-              "Monthly or yearly"
+              "Monthly or yearly",
+              "Never"
             ],
             "status": "working",
             "recordKey": "renew-row"

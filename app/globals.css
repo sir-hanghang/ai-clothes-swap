@@ -7,10 +7,11 @@
    (imported first, by app/layout.tsx and components/Layout.tsx) sets the
    page's lines, the spacing and type scale and the control sizes, and the
    line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
+   text-2, max-w-content; app/frame-theme.css lists them). The block below
+   names Tailwind colour and radius utilities after the site's CSS variables
+   (bg-accent → var(--accent), rounded-control → var(--radius-control), …);
+   a variable the site does not define paints nothing. Rename, extend or
+   delete it as the design needs. */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -42,4 +43,430 @@
 
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
+}
+
+/* ---- AI Clothes Swap: support tokens -------------------------------------
+   The palette itself (rose-grey ground, berry accent, ink) lives in
+   components/native/recipe-styles.ts. These are the support tokens the
+   layout kit's components and this sheet rely on: muted text, soft fills,
+   state colours, the control radius and the one shadow reserved for things
+   that really float (the phone menu, the run chip). ---- */
+:root {
+  --on-accent: #ffffff;
+  --text-muted: #6e5a63;
+  --accent-soft: #f8e9ed;
+  --accent-line: #e7bfcb;
+  --secondary-soft: #f2e3e6;
+  --secondary-line: #d9bcc4;
+  --secondary-ink: color-mix(in srgb, var(--text) 78%, var(--background));
+  --ok: #1b7f4b;
+  --ok-ink: #ffffff;
+  --ok-soft: #e3f2e9;
+  --ok-line: #bcdec9;
+  --warn: #8a6a0b;
+  --warn-ink: #ffffff;
+  --warn-soft: #f7efd8;
+  --warn-line: #e4d3a1;
+  --bad: #b3261e;
+  --bad-ink: #ffffff;
+  --bad-soft: #f9e5e3;
+  --bad-line: #ecc5c1;
+  --radius-control: 8px;
+  --shadow-float: 0 10px 28px rgba(36, 18, 26, 0.16);
+}
+
+/* Skip link: first in the tab order on every page. */
+.ss-skip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -220%);
+  z-index: 80;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+.ss-skip:focus-visible { transform: translate(-50%, 0); }
+
+/* Footer columns and credit (the kit lays the columns out; these name its parts). */
+.ss-footer-heading {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+.ss-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.ss-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.1rem 0;
+}
+.ss-footer-links a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---- The try-on tool: the fitting-room mirror ----------------------------
+   Two white panels joined by the berry seam (the recipe's .ss-mirror). The
+   left panel is the visitor's input, the right panel the result screen; the
+   run's progress climbs the seam on a desktop and runs across the result
+   screen on a phone. ---- */
+.ss-mirror { position: relative; }
+@media (max-width: 860px) {
+  .ss-mirror.ss-mirror { grid-template-columns: 1fr; }
+}
+.tryon-panel { display: flex; flex-direction: column; gap: 0.9rem; }
+.tryon-panel-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* Upload slots: the whole slot is one label around a hidden-but-focusable
+   file input, so the slot works by click, keyboard and drag alike. The
+   marching dashed edge is ported from the plan's Lucian reference
+   interaction #032 "drag-drop upload" (MIT licence, notice kept in the
+   component), coloured with this site's tokens and its gradient orb
+   replaced by the tool's own flat icon tile. */
+.tryon-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+.tryon-slot-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.tryon-slot-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.tryon-slot-hint { color: var(--text-muted); font-size: 0.875rem; }
+.tryon-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tryon-choose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.tryon-slot:hover .tryon-choose { background: var(--accent-line); }
+.tryon-file-row { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.875rem; }
+.tryon-file-name { font-weight: 600; overflow-wrap: anywhere; }
+.tryon-file-meta { color: var(--text-muted); }
+.tryon-file-added { color: var(--ok); font-weight: 600; }
+.tryon-dash { position: absolute; inset: 4px; pointer-events: none; opacity: 0; }
+.tryon-slot:hover .tryon-dash,
+.tryon-slot:focus-within .tryon-dash,
+.tryon-slot.is-over .tryon-dash { opacity: 1; }
+.tryon-dash rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 8px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+.tryon-slot.is-over .tryon-dash rect,
+.tryon-slot:hover .tryon-dash rect { animation: tryon-march 900ms linear infinite; }
+@keyframes tryon-march { to { stroke-dashoffset: -30; } }
+
+.tryon-error { margin: 0; color: var(--bad); font-size: 0.875rem; }
+.capability-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-top: auto; }
+.capability-actions .ss-primary { width: 100%; }
+.tryon-fields { display: flex; flex-direction: column; }
+
+/* The run: named stages and step dots on the mirror seam. */
+.tryon-progress { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; z-index: 6; }
+.tryon-progress-track {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.tryon-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--tryon-progress, 0%);
+  border-radius: 2px;
+  background: var(--accent);
+  transition: height 250ms ease;
+}
+.tryon-progress-chip {
+  position: absolute;
+  left: 0;
+  top: 16%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.tryon-dots { display: inline-flex; gap: 0.3rem; }
+.tryon-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.tryon-dot[data-done="true"] { background: var(--accent); }
+
+/* The result screen: nothing stands in for a result before there is one. */
+.tryon-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.8rem;
+  flex: 1;
+}
+.tryon-empty-hint { margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 30ch; }
+.tryon-result-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 52vh;
+  height: auto;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  animation: tryon-in 240ms ease;
+}
+@keyframes tryon-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.tryon-note { margin: 0; color: var(--text-muted); font-size: 0.875rem; max-width: 38ch; }
+.tryon-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
+
+/* The worked example beside the photo tips. */
+.tryon-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.tryon-steps li::marker { color: var(--accent); font-family: var(--font-heading); font-weight: 600; }
+.tryon-steps li { display: flex; flex-direction: column; gap: 0.15rem; }
+.tryon-steps strong { font-family: var(--font-heading); }
+.tryon-example h3 { margin: 0 0 0.3rem; }
+.tryon-example > p { margin: 0 0 0.8rem; color: var(--text-muted); }
+.tryon-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; margin: 0.9rem 0 0; }
+
+
+@media (max-width: 860px) {
+  .tryon-progress { position: static; width: auto; display: flex; flex-direction: column; gap: 0.45rem; margin: 0.1rem 0 0.2rem; }
+  .tryon-progress-track { position: static; width: 100%; height: 4px; }
+  .tryon-progress-fill { position: static; height: 100%; transition: width 250ms ease; }
+  .tryon-progress-chip { position: static; transform: none; white-space: normal; justify-content: center; box-shadow: none; border: 0; padding: 0; }
+  .tryon-result-img { width: 100%; max-height: 64vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tryon-dash rect { animation: none !important; }
+  .tryon-progress-fill { transition: none; }
+  .tryon-result-img { animation: none; }
+  .ss-skip { transition: none; }
+}
+
+/* ── Inner pages ─────────────────────────────────────────────────────── */
+
+/* The legal pages' updated line. */
+.doc-updated {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* The contact page: the guidance beside the form. */
+.contact-aside h2 {
+  margin: 0 0 var(--ss-related);
+}
+.contact-aside p {
+  max-inline-size: 46ch;
+}
+
+/* The contact form: one bounded panel, fields with visible edges. */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-related);
+  margin: 0;
+  padding: var(--space-m-l);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  max-inline-size: 60ch;
+}
+.contact-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-related);
+  margin: 0;
+  padding: 0;
+}
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+}
+.contact-field > label {
+  font-weight: 600;
+}
+.contact-hint {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.contact-field input,
+.contact-field textarea {
+  appearance: none;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+  padding: 0.65rem 0.7rem;
+}
+.contact-field textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+.contact-field input:hover,
+.contact-field textarea:hover {
+  border-color: var(--text-muted);
+}
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.contact-submit {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  min-block-size: 44px;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+  align-self: start;
+}
+.contact-submit:hover {
+  background: color-mix(in srgb, var(--accent) 88%, black);
+}
+.contact-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.contact-submit[aria-busy="true"] {
+  opacity: 0.75;
+  cursor: progress;
+}
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-status {
+  margin: 0;
+  min-block-size: 1.25em;
+  font-size: 0.9375rem;
+}
+.contact-status[data-state="stored"] {
+  color: var(--ok);
+  font-weight: 600;
+}
+.contact-status[data-state="error"],
+.contact-status[data-state="rate"] {
+  color: var(--bad);
+}
+
+/* The pricing page: the recommended flag on the featured plan. */
+.ss-plan-flag {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink, var(--accent));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* The comparison table: real table lines are the one place lines belong. */
+.pricing-table > table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.pricing-table caption {
+  text-align: start;
+  font-weight: 600;
+  padding-block-end: var(--space-2xs);
+}
+.pricing-table th,
+.pricing-table td {
+  padding: var(--space-2xs) var(--space-xs);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--line);
+}
+.pricing-table thead th {
+  font-size: 0.9375rem;
+}
+.pricing-table tbody th {
+  font-weight: 600;
+}
+.pricing-table tbody tr:last-child > th,
+.pricing-table tbody tr:last-child > td {
+  border-block-end: 0;
+}
+.ss-table-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
 }

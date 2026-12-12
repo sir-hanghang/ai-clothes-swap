@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_9182ff01-f5a"
 NEXT_PUBLIC_SITE_URL = "https://prj-9182ff01-f5a-ai-clothes-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -41,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9182ff01-f5a-ai-clothes-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_9182ff01-f5a"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "acs-preview-db"
+database_id = "50f76ed6-863e-4a7e-b8d0-cd4ac7595df5"
 
 [env.production]
 name = "ai-clothes-swap"
@@ -61,3 +68,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9182ff01-f5a-ai-clothes-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9182ff01-f5a"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "acs-production-db"
+database_id = "0d00b39b-bad1-4b74-a24f-0d693b6772ff"

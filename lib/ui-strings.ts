@@ -12,13 +12,73 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close",
+  navLabelMain: "Main",
+  footerCopyright: "© 2026 AI Clothes Swap",
+  footerCredit: "Site by ShipSite",
+
+  // the try-on tool
+  toolLabel: "AI clothes swap tool",
+  personTitle: "Person photo (keeps your face)",
+  personHint: "Front-facing, even light, arms slightly away from your body.",
+  garmentTitle: "Garment photo (keeps the prints)",
+  garmentHint: "Flat lay or straight-on shot, the whole garment visible.",
+  choose: "Choose photo",
+  added: "Added",
+  replace: "Replace",
+  moreOptions: "More options",
+  fitWLabel: "Garment width",
+  fitYLabel: "Vertical position",
+  fitOLabel: "Blend opacity",
+  startReady: "Swap the clothes",
+  startNotReady: "Add both photos",
+  hintPersonMissing: "Add your photo",
+  hintGarmentMissing: "Add the garment photo",
+  startWorking: "Fitting…",
+  workingLabel: "Running your try-on",
+  stageModel: "Loading the model",
+  stageRead: "Reading your photos",
+  stageFit: "Fitting the garment",
+  stageCompose: "Building the comparison",
+  resultTitle: "Try-on result",
+  labelOriginal: "Original",
+  labelResult: "Try-on result",
+  resultNote: "The try-on sits beside your original. Fine-tune the fit and run it again, then download the picture.",
+  download: "Download PNG",
+  downloadedNote: "Saved ai-clothes-swap.png to your device.",
+  swapGarment: "Swap another garment",
+  startOver: "Start over",
+  emptyHint: "Your try-on appears here, beside the original.",
+  errorCorrupt: "That file could not be read as an image. Try a JPG or PNG photo.",
+  resultAlt: "Side-by-side try-on: your original photo beside the result with the garment fitted on top.",
+  asideAction: "Try on a garment now",
+  docUpdated: "Updated",
+  docFaqTitle: "Common questions",
+  docBackTitle: "Try it yourself",
+  docBackLine: "The free try-on runs in your browser — your photos never leave your device.",
+  pricingMonthly: "Monthly",
+  pricingYearly: "Yearly",
+  pricingRecommended: "Recommended",
+  pricingFreePeriod: "free forever",
+  pricingPerMonth: "per month",
+  pricingOnce: "one-time",
+  pricingAskAbout: "Ask about {name}",
+  pricingTableChecked: "Prices and allowances last checked",
+  contactFormLabel: "Write to us",
+  contactEmailLabel: "Your email",
+  contactEmailHint: "For the reply. We never send marketing mail.",
+  contactMessageLabel: "Your message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message is stored. We reply by email.",
+  contactError: "The message could not be stored just now. Try again in a moment.",
+  contactRateLimited: "That is a lot of messages at once — try again in a minute.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

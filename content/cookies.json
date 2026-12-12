@@ -1,33 +1,25 @@
 {
-  "title": "Cookies – AI Clothes Swap",
-  "description": "What cookies AI Clothes Swap sets, what it does not, and how to control them in your browser.",
-  "h1": "Cookies",
-  "heroText": "",
+  "title": "Cookie Policy — AI Clothes Swap",
+  "description": "Cookie Policy for AI Clothes Swap: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Clothes Swap. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "AI Clothes Swap sets only the cookies the site needs to work: a session cookie that keeps you signed in after you buy a plan, and the cookies Stripe sets during checkout to process your payment securely. The free tool itself needs no cookie at all, because the work happens on your device."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-dont",
-      "title": "What we do not set",
-      "body": "No advertising cookies and no third-party tracking pixels. We do not follow you around the web or build a profile of you to sell. Our [Privacy Policy](/privacy/) explains what else happens to your data, and the [Contact](/contact/) form is the way to reach us about any of it."
-    },
-    {
-      "id": "controlling",
-      "title": "Controlling cookies",
-      "body": "Every browser lets you block or delete cookies in its settings. If you block all of them, the free tool still works; only signing in and paying need cookies, so a blocked session cookie means you would sign in again on each visit."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies – AI Clothes Swap",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Clothes Swap"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-12"
   }
 }

@@ -1,1 +1,6 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="10" width="30" height="38" rx="7" fill="#6E2A3C"/><rect x="22" y="18" width="30" height="38" rx="7" fill="#B3123F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AI Clothes Swap">
+  <!-- The fitting-room mirror: two panels joined by the light seam. -->
+  <rect x="3" y="5" width="11.5" height="22" rx="3" fill="#24121A"/>
+  <rect x="17.5" y="5" width="11.5" height="22" rx="3" fill="#B3123F"/>
+  <rect x="15.25" y="3" width="1.5" height="26" rx="0.75" fill="#F4EEF0"/>
+</svg>
