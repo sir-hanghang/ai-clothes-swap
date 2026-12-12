@@ -17,11 +17,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type DragEvent, type ReactNode } from "react";
 import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
-import { OfferCard, WaitCompare, type PaywallOffer } from "@/components/Paywall";
-import { track } from "@/lib/shipsite-events";
-import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-
-type CloudReply = { job_id?: string | null; status?: string | null; result_url?: string | null; credits_remaining?: number | null };
+import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "selected" | "working" | "result" | "error";
 type Slot = "person" | "garment";
@@ -50,15 +46,6 @@ const STAGE_PROGRESS = [10, 38, 66, 88];
 
 const wait = (ms: number) => new Promise<void>((resolve) => { setTimeout(resolve, ms); });
 const fitKey = (w: number, y: number, o: number) => `${w}/${y}/${o}`;
-
-function fileToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("read-failed"));
-    reader.readAsDataURL(file);
-  });
-}
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -145,52 +132,6 @@ function drawComposite(
   return canvas;
 }
 
-function drawComparison(
-  person: ImageBitmap,
-  rendered: ImageBitmap,
-  labelOriginal: string,
-  labelResult: string,
-): HTMLCanvasElement {
-  // The cloud render replaces the overlay on the right; the geometry is
-  // drawComposite's, so both lanes publish the same output shape.
-  const canvas = document.createElement("canvas");
-  canvas.width = CANVAS_W;
-  canvas.height = CANVAS_H;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("canvas-unavailable");
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-  const boxY = LABEL_H;
-  const boxH = CANVAS_H - LABEL_H - PAD;
-  const boxW = PANEL_W - PAD * 2;
-  const scale = Math.min(boxW / person.width, boxH / person.height);
-  const dw = Math.max(1, Math.round(person.width * scale));
-  const dh = Math.max(1, Math.round(person.height * scale));
-  const dx = PAD + Math.round((boxW - dw) / 2);
-  const dy = boxY + Math.round((boxH - dh) / 2);
-  ctx.drawImage(person, dx, dy, dw, dh);
-  const rx = PANEL_W + SEAM_W;
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(rx, 0, PANEL_W, CANVAS_H);
-  ctx.clip();
-  const rscale = Math.min(boxW / rendered.width, boxH / rendered.height);
-  const rw = Math.max(1, Math.round(rendered.width * rscale));
-  const rh = Math.max(1, Math.round(rendered.height * rscale));
-  ctx.drawImage(rendered, rx + PAD + Math.round((boxW - rw) / 2), boxY + Math.round((boxH - rh) / 2), rw, rh);
-  ctx.restore();
-  ctx.fillStyle = "#B3123F";
-  ctx.fillRect(PANEL_W, 0, SEAM_W, CANVAS_H);
-  ctx.fillStyle = "#24121A";
-  ctx.font = "600 20px Karla, Arial, sans-serif";
-  ctx.textBaseline = "middle";
-  ctx.fillText(labelOriginal, PAD, LABEL_H / 2);
-  ctx.fillText(labelResult, rx + PAD, LABEL_H / 2);
-  return canvas;
-}
-
 const personIcon = (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
     <circle cx="12" cy="8" r="3.6" />
@@ -226,30 +167,6 @@ export default function TryonTool({ t }: { t: UiStrings }) {
   const garmentBmpRef = useRef<ImageBitmap | null>(null);
   const runTokenRef = useRef(0);
   const drawnKeyRef = useRef("");
-  const cloudSourceRef = useRef(false);
-  const firstPaidUseRef = useRef(false);
-
-  // The visitor's plan decides the lane: a paid visitor with credits runs the
-  // cloud try-on, everyone else the on-device composite. Read once on mount;
-  // never a lane selector — the lane follows the plan.
-  const [plan, setPlan] = useState<{ tier: string; credits: number } | null>(null);
-  const [cloudActive, setCloudActive] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/pay/plan")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: unknown) => {
-        if (!alive || !data || typeof data !== "object") return;
-        const row = data as { tier?: unknown; credits_remaining?: unknown };
-        const tier = typeof row.tier === "string" ? row.tier : "free";
-        const credits = Number.isFinite(Number(row.credits_remaining)) ? Number(row.credits_remaining) : 0;
-        setPlan({ tier, credits });
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   const working = phase === "working";
   const ready = Boolean(personFileRef.current && garmentFileRef.current);
@@ -287,65 +204,6 @@ export default function TryonTool({ t }: { t: UiStrings }) {
       setPhase("result");
     }, "image/png");
   };
-
-  // The paid cloud lane: one FASHN try-on per use, metered by the plan. The
-  // browser sends its local files as base64 data URLs; any failure falls back
-  // to the free composite with a note beside the result.
-  const runCloud = async (token: number): Promise<ImageBitmap | null> => {
-    const personFile = personFileRef.current;
-    const garmentFile = garmentFileRef.current;
-    if (!personFile || !garmentFile) return null;
-    const post = (payload: Record<string, unknown>) =>
-      fetch("/api/tryon/cloud", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    try {
-      const first = await post({ person_image_url: await fileToDataUrl(personFile), garment_image_url: await fileToDataUrl(garmentFile) });
-      if (!first.ok) {
-        setNote(first.status === 503 ? t.cloudConnecting : t.cloudFailed);
-        return null;
-      }
-      let data = (await first.json()) as CloudReply;
-      for (let ticks = 0; ticks < 60 && !data.result_url && data.job_id && runTokenRef.current === token; ticks += 1) {
-        await wait(3000);
-        if (runTokenRef.current !== token) return null;
-        const poll = await post({ job_id: data.job_id });
-        if (!poll.ok) {
-          setNote(t.cloudFailed);
-          return null;
-        }
-        data = (await poll.json()) as CloudReply;
-      }
-      const url = data.result_url;
-      if (!url || !/^https:\/\//.test(url)) {
-        setNote(t.cloudFailed);
-        return null;
-      }
-      const image = await fetch(url);
-      if (!image.ok) {
-        setNote(t.cloudFailed);
-        return null;
-      }
-      const bitmap = await createImageBitmap(await image.blob());
-      if (runTokenRef.current !== token) return null;
-      if (!firstPaidUseRef.current) {
-        firstPaidUseRef.current = true;
-        track("first_paid_use", { plan: plan?.tier ?? "" });
-      }
-      if (Number.isFinite(data.credits_remaining)) {
-        const left = Number(data.credits_remaining);
-        setPlan((prev) => (prev ? { ...prev, credits: Math.max(0, left) } : prev));
-      }
-      return bitmap;
-    } catch {
-      setNote(t.cloudFailed);
-      return null;
-    }
-  };
-
-  const planLabel = (id: string) =>
-    id === "plus" || id === "plus-annual" ? t.planNamePlus
-    : id === "pro" || id === "pro-annual" ? t.planNamePro
-    : id === "pack-20" ? t.planNamePack
-    : t.planNameFree;
 
   const acceptFile = async (slot: Slot, file: File) => {
     let bitmap: ImageBitmap | null = null;
@@ -451,21 +309,9 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     if (runTokenRef.current !== token) return;
     setStage(3);
     setProgress(STAGE_PROGRESS[3]);
-    // The lane follows the plan: a paid visitor with credits gets the cloud
-    // try-on; everyone else gets the on-device composite.
-    let cloudBmp: ImageBitmap | null = null;
-    if (plan && plan.tier !== "free" && plan.credits > 0) {
-      setCloudActive(true);
-      cloudBmp = await runCloud(token);
-      setCloudActive(false);
-      if (runTokenRef.current !== token) return;
-    }
     let canvas: HTMLCanvasElement;
     try {
-      canvas =
-        cloudBmp && personBmpRef.current
-          ? drawComparison(personBmpRef.current, cloudBmp, t.labelOriginal, t.labelResult)
-          : drawComposite(personBmpRef.current!, garmentBmpRef.current!, fitW, fitY, fitO, t.labelOriginal, t.labelResult);
+      canvas = drawComposite(personBmpRef.current!, garmentBmpRef.current!, fitW, fitY, fitO, t.labelOriginal, t.labelResult);
     } catch {
       setPhase("error");
       return;
@@ -473,7 +319,6 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     await wait(STAGE_WAIT[3]);
     if (runTokenRef.current !== token) return;
     setProgress(100);
-    cloudSourceRef.current = Boolean(cloudBmp);
     drawnKeyRef.current = fitKey(fitW, fitY, fitO);
     publishResult(canvas);
   };
@@ -483,13 +328,6 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     if (phase !== "result") return;
     const key = fitKey(fitW, fitY, fitO);
     if (drawnKeyRef.current === key) return;
-    if (cloudSourceRef.current) {
-      // The cloud render is finished; the fine-tune applies to the next free
-      // preview, and the note under the result says so.
-      drawnKeyRef.current = key;
-      setNote(t.cloudFitNote);
-      return;
-    }
     const personBmp = personBmpRef.current;
     const garmentBmp = garmentBmpRef.current;
     if (!personBmp || !garmentBmp) return;
@@ -578,7 +416,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
         <div className="tryon-progress-fill" />
       </div>
       <div className="tryon-progress-chip">
-        <span role="status">{cloudActive ? t.cloudWorking : stageText}</span>
+        <span role="status">{stageText}</span>
         <span className="tryon-dots" aria-hidden="true">
           {[0, 1, 2, 3].map((index) => (
             <span key={index} className="tryon-dot" data-done={index < stage ? "true" : undefined} />
@@ -587,23 +425,6 @@ export default function TryonTool({ t }: { t: UiStrings }) {
       </div>
     </div>
   );
-
-  const entryOffer: PaywallOffer = {
-    id: "plus-entry",
-    tierId: "plus",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=plus",
-  };
-
-  const planLabel = (id: string) =>
-    id === "plus" || id === "plus-annual"
-      ? t.planNamePlus
-      : id === "pro" || id === "pro-annual"
-        ? t.planNamePro
-        : id === "pack-20"
-          ? t.planNamePack
-          : t.planNameFree;
 
   return (
     <ToolFrame
@@ -691,24 +512,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
         </div>
         <div className="ss-mirror-panel tryon-panel tryon-result-panel">
           <h2 className="tryon-panel-title">{t.resultTitle}</h2>
-          {plan && plan.tier !== "free" ? (
-            <p className="tryon-plan-chip" data-shipsite-plan={plan.tier}>
-              {formatMessage(t.planChip, { plan: planLabel(plan.tier), count: String(plan.credits) })}
-            </p>
-          ) : null}
-          {working ? (
-            <>
-              {progressNode}
-              <WaitCompare
-                offer={entryOffer}
-                title={t.waitTitle}
-                freeSeconds={2}
-                paidSeconds={15}
-                freeLabel={t.waitFreeLabel}
-                paidLabel={t.waitPaidLabel}
-              />
-            </>
-          ) : null}
+          {working ? progressNode : null}
           {phase === "result" && result ? (
             <div className="tryon-screen tryon-result" data-tool-output>
               <img

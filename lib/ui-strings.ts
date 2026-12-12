@@ -79,42 +79,6 @@ const primary = {
   contactStored: "Thanks — your message is stored. We reply by email.",
   contactError: "The message could not be stored just now. Try again in a moment.",
   contactRateLimited: "That is a lot of messages at once — try again in a minute.",
-
-  // The chrome's account area (components/AccountArea.tsx takes these).
-  accountSignIn: "Sign in",
-  accountComingSoon: "Sign-in coming soon",
-  accountSignOut: "Sign out",
-  accountManage: "Manage subscription",
-  accountUpgrade: "Upgrade",
-  accountPlanLine: "Plan: {name}",
-  planNameFree: "Free",
-  planNamePlus: "Plus",
-  planNamePro: "Pro",
-  planNamePack: "Pack of 20",
-  planChip: "{plan} plan: {count} cloud try-ons left",
-
-  // The pricing page's plan cards and the restore / billing-portal row.
-  pricingBuy: "Get {name}",
-  pricingBuyPack: "Buy the pack",
-  pricingRestoreLead: "Already bought a plan?",
-  pricingRestore: "Restore your purchase",
-  pricingManage: "Manage subscription",
-
-  // The paid cloud lane and the offer card after a free result.
-  offerTitle: "Want it photorealistic? Go Plus for the cloud lane",
-  offerBulletLane: "Cloud try-ons render the garment onto your photo — no overlay guesswork",
-  offerBulletQuota: "40 cloud try-ons a month, about 15 seconds each",
-  offerBulletPrivacy: "Uploads are auto-deleted after 7 days",
-  offerButton: "Go Plus — $9/month",
-  offerTerms: "Renews monthly. Cancel anytime.",
-  offerWorkaround: "The free fitting preview stays free — it still downloads in full quality.",
-  cloudWorking: "Rendering on the cloud…",
-  cloudConnecting: "Cloud try-ons are still being connected — this run used the free on-device preview.",
-  cloudFailed: "The cloud render failed — showing the free preview instead.",
-  cloudFitNote: "The fine-tune applies to your next free preview; the cloud render above is finished.",
-  waitTitle: "The cloud lane takes about 15 seconds",
-  waitFreeLabel: "Free, on your device",
-  waitPaidLabel: "Plus, on the cloud",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
