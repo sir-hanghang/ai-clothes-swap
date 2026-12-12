@@ -1,0 +1,28 @@
+{
+  "title": "Refund – AI Clothes Swap",
+  "description": "Looking for a refund on AI Clothes Swap? The refund and cancellation policy lives on our refunds page.",
+  "h1": "Refund",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "policy",
+      "title": "The refund policy",
+      "body": "Our full refund and cancellation policy, including what each plan charges and how to ask for a refund, is on one page: [Refund & Cancel](/refunds/)."
+    },
+    {
+      "id": "question",
+      "title": "A question about a charge",
+      "body": "If you are writing about a specific charge, go straight to the [Contact](/contact/) form with the email you paid with, the plan or pack, and the date. That is all we need to look into it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund – AI Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Clothes Swap"
+    }
+  }
+}

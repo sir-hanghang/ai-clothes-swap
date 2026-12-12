@@ -1,0 +1,96 @@
+{
+  "title": "AI Clothes Swap – Swap Clothes on Your Photo",
+  "description": "Upload a photo of yourself and a garment image, get a photorealistic try-on beside your original photo, and save it free without signing in.",
+  "h1": "AI Clothes Swap",
+  "heroText": "Swap clothes on your own photo: add a picture of yourself and a garment image, and get a photorealistic picture of you wearing it. The result sits beside your original photo so you can compare, and you save it on your device without signing in.",
+  "ctas": [
+    {
+      "label": "Swap clothes now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Try it on",
+      "body": "The tool keeps your face, keeps the garment's prints, and returns a full side-by-side photo you can download. It runs free on your own device, and nothing is uploaded to do a free try-on."
+    },
+    {
+      "id": "photo-tips",
+      "title": "Pick two good photos",
+      "body": "The result is only as good as the two pictures you give it. Three things matter most.",
+      "items": [
+        {
+          "title": "Your photo",
+          "body": "Stand facing the camera in even light, arms slightly away from your body. A plain pose gives the try-on the cleanest read of your shape."
+        },
+        {
+          "title": "The garment image",
+          "body": "A flat lay or a straight-on product shot on a plain background works best, with the whole garment visible and nothing covering it."
+        },
+        {
+          "title": "Prints and colour",
+          "body": "Stripes, logos and patterns carry over to the result, so a sharp, well-lit garment image matters more than a high resolution one."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A swap, step by step",
+      "body": "Here is the whole job, start to saved file.",
+      "steps": [
+        {
+          "title": "Add both photos",
+          "body": "Choose a front-facing photo of yourself and a flat lay of the shirt you are deciding on. Both stay on your device."
+        },
+        {
+          "title": "Run the try-on",
+          "body": "The tool fits the shirt to your body and face and puts the result next to your original photo at the same scale, so you can compare honestly."
+        },
+        {
+          "title": "Save it",
+          "body": "Download the side-by-side picture and send it to a friend for a second opinion before you order. Want the next outfit? Keep your photo and swap in another garment image."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What to expect",
+      "body": "A free try-on is made on your own device, which takes a few minutes on a typical laptop and needs a recent desktop browser with enough memory. It is not a video tool and it does not do unrestricted editing: one garment, one photo, one result. When waiting does not suit you, a paid plan runs the same job with cloud processing in about 15 seconds. Read the details on [the pricing page](/pricing/), and the method behind the results on [our about page](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Clothes Swap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Browser-based virtual try-on: swap a garment onto a photo of yourself and save a side-by-side comparison.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "AI Clothes Swap"
+      },
+      {
+        "@type": "WebSite",
+        "name": "AI Clothes Swap",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

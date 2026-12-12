@@ -1,0 +1,47 @@
+{
+  "title": "Contact AI Clothes Swap",
+  "description": "Write to AI Clothes Swap about a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "h1": "Contact AI Clothes Swap",
+  "heroText": "Use the form below to reach the site's owner. Messages are read and answered here — include enough detail so your question can be acted on.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "A result that looks wrong: include both photos you used and what you expected instead. A billing or plan question: include the plan and roughly when you paid. A privacy or deletion request: say what to remove. A feature you are missing: describe the job you were trying to finish."
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "This site makes try-on photos; it does not sell garments, track orders, or give shopping advice about specific stores. Refund and cancellation questions are answered on the [refund page](/refunds/), and photo handling on the [privacy page](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

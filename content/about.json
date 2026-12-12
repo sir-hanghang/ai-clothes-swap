@@ -1,0 +1,52 @@
+{
+  "title": "About AI Clothes Swap",
+  "description": "Who runs AI Clothes Swap, how a try-on result is made on your device, and what the tool deliberately does not do.",
+  "h1": "About AI Clothes Swap",
+  "heroText": "AI Clothes Swap is an independent site run by its owner, built for one job: helping you decide whether a garment suits you before you order it.",
+  "ctas": [
+    {
+      "label": "Try a free swap",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "You give the tool a photo of yourself and a garment image. A virtual try-on model runs entirely in your browser on your own device, so your photos are never uploaded for a free result. It takes a person, a garment and a pose, and returns a side-by-side photo you save locally. Because the model runs on your hardware, it needs a recent desktop browser and enough free memory, and it is not reliable on every phone. Paid plans instead run the same job in the cloud, which is why they finish in seconds."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "By choice, the site does not offer video outfit changes, unrestricted editing of people, or batch product photography for stores. One garment, one photo, one honest comparison — that keeps the tool simple and your photos yours."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner. Questions about a result, the plans or your photos go straight through the [contact form](/contact/). Photo handling is described on the [privacy page](/privacy/), and the paid plans are priced on [the pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

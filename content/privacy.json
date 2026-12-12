@@ -1,0 +1,46 @@
+{
+  "title": "Privacy Policy – AI Clothes Swap",
+  "description": "Free try-ons never leave your device. Paid cloud try-ons are auto-deleted after 7 days. No ad or tracking cookies.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers everything the site handles: the photos you give the tool, messages you send, and payment records.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "photos",
+      "title": "Your photos",
+      "body": "A free try-on runs in your browser, so your photos never leave your device. When you buy a cloud try-on, your photos are sent to the site's server to generate the result, and uploads there are auto-deleted after 7 days. Either way the site does not use your photos for anything else."
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and payments",
+      "body": "Buying a plan creates an account with your email address, used for sign-in and plan notices. Payments run through Stripe; the site sees your plan and payment status, never your card details."
+    },
+    {
+      "id": "messages-and-cookies",
+      "title": "Messages and cookies",
+      "body": "Contact form messages are kept so your question can be answered. The site uses no advertising or tracking cookies. Questions about this policy go through the [contact form](/contact/); the rules for using the site are on the [terms page](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}
