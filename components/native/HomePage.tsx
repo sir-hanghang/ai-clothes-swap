@@ -59,7 +59,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} pathname={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tryon-hero" title={content.h1} intro={intro}>
           <TryonTool t={t} />

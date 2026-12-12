@@ -141,6 +141,10 @@
    component), coloured with this site's tokens and its gradient orb
    replaced by the tool's own flat icon tile. */
 .tryon-slot {
+  /* Own the dash overlay and the hidden file input: without this they
+     anchor to the mirror (the nearest positioned ancestor) and the drag
+     outline draws across both panels instead of around the slot. */
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;

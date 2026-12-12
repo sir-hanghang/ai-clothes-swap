@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Try it on",
-      "body": "The tool keeps your face, keeps the garment's prints, and returns a full side-by-side photo you can download. It runs free on your own device, and nothing is uploaded to do a free try-on."
+      "body": "The tool keeps your photo and lays the garment image over it — you set how wide it sits, how high on your body and how strongly it blends — then puts the try-on beside your original at the same scale, as one picture you can download. A free try-on is made entirely in your browser: nothing uploads, and no account is needed."
     },
     {
       "id": "photo-tips",
@@ -50,8 +50,8 @@
           "body": "Choose a front-facing photo of yourself and a flat lay of the shirt you are deciding on. Both stay on your device."
         },
         {
-          "title": "Run the try-on",
-          "body": "The tool fits the shirt to your body and face and puts the result next to your original photo at the same scale, so you can compare honestly."
+          "title": "Fit and run the try-on",
+          "body": "Set the garment's width on your body, how high it sits and how strongly it blends, then run it: the try-on lands beside your original at the same scale in a few seconds."
         },
         {
           "title": "Save it",
@@ -62,7 +62,7 @@
     {
       "id": "limits",
       "title": "What to expect",
-      "body": "A free try-on is made on your own device, which takes a few minutes on a typical laptop and needs a recent desktop browser with enough memory. It is not a video tool and it does not do unrestricted editing: one garment, one photo, one result. When waiting does not suit you, a paid plan runs the same job with cloud processing in about 15 seconds. Read the details on [the pricing page](/pricing/), and the method behind the results on [our about page](/about/)."
+      "body": "A free try-on is made in your browser in a few seconds, on a laptop or a phone, and your photos never leave the device. It is not a video tool and it does not do unrestricted editing: one garment, one photo, one comparison, fitted with the controls the tool gives you. When you want a photorealistic render instead, paid plans add cloud try-ons that finish in about 15 seconds — buying opens soon, and until then nothing here is for sale. Read the details on [the pricing page](/pricing/), and the method behind the results on [our about page](/about/)."
     }
   ],
   "schema": {

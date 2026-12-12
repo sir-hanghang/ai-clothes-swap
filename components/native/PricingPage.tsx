@@ -71,7 +71,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
   return (
     <>
-      <SiteHeader config={config} pathname={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="top" level={1} title={content.h1} lead={content.heroText} />
         <Section id="plans" title={plans?.title} lead={plans?.body}>

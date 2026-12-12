@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "You give the tool a photo of yourself and a garment image. A virtual try-on model runs entirely in your browser on your own device, so your photos are never uploaded for a free result. It takes a person, a garment and a pose, and returns a side-by-side photo you save locally. Because the model runs on your hardware, it needs a recent desktop browser and enough free memory, and it is not reliable on every phone. Paid plans instead run the same job in the cloud, which is why they finish in seconds."
+      "body": "You give the tool a photo of yourself and a garment image, and the try-on is composed entirely in your browser on your own device: the garment image is fitted over your photo at the width, height and blend you set, and the finished comparison is back in a few seconds. Your photos are never uploaded for a free result, and the output is a side-by-side picture you save locally. Because the fitting runs in the page itself, it works the same on a laptop and a phone. Paid plans instead run a photorealistic try-on in the cloud, which is what their results add."
     },
     {
       "id": "what-it-does-not-do",

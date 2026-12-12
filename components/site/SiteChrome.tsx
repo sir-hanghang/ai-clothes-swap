@@ -1,26 +1,34 @@
-// The site's shared chrome: the header bar (brand, nav links, account, phone
-// menu) and the footer (link columns, small print). Every page renders them.
+"use client";
+
+// The site's shared chrome: the header bar (brand, nav links, phone menu) and
+// the footer (link columns, small print). Every page renders them.
 // The look comes from the layout kit's classes (app/frame.css) plus the site's
 // own globals.css; every word the chrome itself writes comes from
 // lib/ui-strings.ts, and the nav, footer groups, brand mark and footer note
 // come from the page's SiteConfig prop — this module never imports
 // lib/site-config itself, so it is safe in any component tree.
+//
+// The site launches free first: no sign-in and no checkout control is shown
+// anywhere in the chrome. A later change turns accounts and payments on.
 
+import { usePathname } from "next/navigation";
 import { Brand, Footer } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
-import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
-type ChromeProps = { config: SiteConfig; pathname: string; lang?: string };
+type ChromeProps = { config: SiteConfig; currentPath?: string; lang?: string };
 
 /** The header: the brand mark on the left, the nav links grouped beside it,
- * the account at the right end of the same row, and one drawer on a phone
- * that carries the same links plus the account as a list. */
-export function SiteHeader({ config, pathname, lang }: ChromeProps) {
+ * and one drawer on a phone that carries the same links. aria-current comes
+ * from usePathname(), so it does not depend on each page passing currentPath;
+ * a page may still pass currentPath to pin the active link. */
+export function SiteHeader({ config, currentPath, lang }: ChromeProps) {
   const t = uiStringsFor(lang ?? config.language);
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "";
   const links = (config.nav ?? []).map((item) => {
-    const current = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+    const current = path === item.href || (item.href !== "/" && path.startsWith(item.href));
     return (
       <a key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
         {item.label}
@@ -46,7 +54,6 @@ export function SiteHeader({ config, pathname, lang }: ChromeProps) {
             </nav>
           ) : null}
           <div className="ss-header-actions">
-            <AccountArea />
             {links.length ? (
               <details className="ss-header-menu">
                 <summary aria-label={t.menuOpen}>
@@ -56,7 +63,6 @@ export function SiteHeader({ config, pathname, lang }: ChromeProps) {
                 </summary>
                 <nav className="ss-header-drawer" aria-label={t.menuOpen}>
                   {links}
-                  <AccountArea layout="list" />
                 </nav>
               </details>
             ) : null}
@@ -70,7 +76,7 @@ export function SiteHeader({ config, pathname, lang }: ChromeProps) {
 /** The footer: one column per link group (every page is listed in one), then
  * the small print: the copyright, the config's footer note, the ShipSite
  * credit. */
-export function SiteFooter({ config, lang }: Omit<ChromeProps, "pathname">) {
+export function SiteFooter({ config, lang }: Omit<ChromeProps, "currentPath">) {
   const t = uiStringsFor(lang ?? config.language);
   return (
     <Footer

@@ -27,7 +27,7 @@ export function DocPage({ route, content, config, updated }: NativeRouteProps & 
 
   return (
     <>
-      <SiteHeader config={config} pathname={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="top" level={1} title={content.h1} lead={content.heroText}>
           {updatedNode}

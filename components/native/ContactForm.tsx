@@ -30,8 +30,8 @@ export default function ContactForm({ t }: { t: Strings }) {
           message: String(data.get("message") ?? ""),
         }),
       });
-      const body = (await response.json().catch(() => ({}))) as { stored?: boolean; error?: string };
-      if (response.ok && body.stored) {
+      const body = (await response.json().catch(() => ({}))) as { stored?: boolean; ok?: boolean; error?: string };
+      if (response.ok && (body.stored || body.ok)) {
         setStatus("stored");
         setNote(t.contactStored);
         form.reset();

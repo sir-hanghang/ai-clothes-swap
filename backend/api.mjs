@@ -428,7 +428,25 @@ async function handleContact(request, env) {
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at > ?").bind(email, now - 10 * 60 * 1000).first();
   if ((recent?.n ?? 0) >= 3) return json({ error: "rate_limited", detail: "too many messages from this address just now; try again later" }, 429);
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)").bind(crypto.randomUUID(), email, message, now).run();
+  return json({ ok: true, stored: true });
+}
+
+// ── the site's own event collector ──────────────────────────────────────
+// The measurement kit posts page_view / tool steps here (fetch or
+// sendBeacon); the in-page record it keeps is the one the platform reads,
+// so the Worker only has to answer — a 404 on every page load reads as a
+// broken site. A visitor who opens the address gets a page, not raw JSON.
+
+async function handleEventsPost(request) {
+  try { await request.text(); } catch { /* sendBeacon bodies can be odd */ }
   return json({ ok: true });
+}
+
+function handleEventsGet() {
+  return new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Clothes Swap</title></head><body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5;"><h1>Nothing to see here</h1><p>This address collects the site's own usage events from its pages. It is not a page for people — head back to <a href="/">AI Clothes Swap</a>.</p></body></html>`,
+    { status: 200, headers: { "content-type": "text/html; charset=utf-8" } },
+  );
 }
 
 // ── router ──────────────────────────────────────────────────────────────
@@ -455,6 +473,8 @@ export async function handleApiRequest(request, env) {
     case "GET /api/pay/plan": return handlePayPlan(request, env);
     case "GET /api/pay/portal": return handlePortal(request, env);
     case "POST /api/_site/contact": return handleContact(request, env);
+    case "POST /api/_site/events": return handleEventsPost(request);
+    case "GET /api/_site/events": return handleEventsGet();
     default:
       return json({ error: "not_found", detail: `${route} is not a route this site serves` }, 404);
   }

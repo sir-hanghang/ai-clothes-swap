@@ -11,7 +11,7 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader config={config} pathname={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="top" level={1} title={content.h1} lead={content.heroText} />
         {content.sections.map((section) => (

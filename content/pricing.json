@@ -1,47 +1,33 @@
 {
   "title": "AI Clothes Swap Pricing – Plans from $9/mo",
-  "description": "Try on free on your device, or buy speed: Plus $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
+  "description": "AI Clothes Swap pricing: the free try-on runs in your browser, Plus is $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
   "h1": "Simple pricing",
-  "heroText": "Every plan starts from the same free tool: swap clothes on your photo without signing in and save the comparison. The plans below sell only speed — cloud try-ons that finish in seconds instead of the minutes your device needs.",
+  "heroText": "Every plan starts from the same free tool: swap clothes in your browser without signing in and save the comparison. The plans add cloud try-ons — photorealistic renders finished in about 15 seconds — and buying opens soon; until then every try-on here is free.",
   "ctas": [
     {
-      "label": "Subscribe to Plus",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
+      "label": "Swap clothes free",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Subscribe to Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 20 Cloud Try-ons",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-20",
-      "provider": "stripe"
+      "label": "Ask about a plan",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop.",
+      "body": "Buying is not open yet: the plans below are priced as they will be when it opens, and the free tool needs no plan or account. Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "Try on in your browser, no sign-up needed. Full side-by-side download. A try-on takes a few minutes on your device."
+          "body": "Try on in your browser, no sign-up needed. Full side-by-side download, a few seconds a try-on, on a laptop or a phone."
         },
         {
           "title": "Plus — $9/mo · $7.50/mo billed $90 yearly",
-          "body": "Recommended. Skip the wait: 40 cloud try-ons a month, seconds each. Full-quality download. Yearly saves 17%."
+          "body": "Recommended. The entry plan: 40 photorealistic cloud try-ons a month, each finished in about 15 seconds. Full-quality download. Yearly saves 17%."
         },
         {
           "title": "Pro — $19/mo · $200/yr",
@@ -80,7 +66,7 @@
           {
             "cells": [
               "Speed",
-              "A few minutes on your device",
+              "Seconds, in your browser",
               "About 15 seconds",
               "About 15 seconds, priority queue",
               "About 15 seconds"
@@ -146,7 +132,7 @@
     },
     {
       "question": "What happens if I run out of cloud try-ons?",
-      "answer": "Your cloud results are finished as usual until the allowance is used, then the tool tells you plainly and points you to a bigger plan — or you can keep going free on your own device, which takes a few minutes per result."
+      "answer": "Your cloud results are finished as usual until the allowance is used, then the tool tells you plainly and points you to a bigger plan — or you can keep going free in your browser, which takes a few seconds per result."
     },
     {
       "question": "Can I get a refund?",

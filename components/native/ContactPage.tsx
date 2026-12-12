@@ -13,7 +13,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const [first, ...rest] = content.sections;
   return (
     <>
-      <SiteHeader config={config} pathname={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="top" level={1} title={content.h1} lead={content.heroText} />
         <Section
