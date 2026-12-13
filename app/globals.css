@@ -458,7 +458,8 @@
 .pricing-table thead th {
   font-size: 0.9375rem;
 }
-.pricing-table thead th:last-child {
+.pricing-table thead th:last-child,
+.pricing-table tbody tr:nth-child(3) th {
   white-space: nowrap;
 }
 .pricing-table tbody th {

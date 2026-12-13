@@ -35,6 +35,15 @@ export function DocPage({ route, content, config, updated }: NativeRouteProps & 
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? inline(section.body) : null}
+            {section.items?.length ? (
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}:</strong> {item.body}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </Section>
         ))}
         {content.faq?.length ? (

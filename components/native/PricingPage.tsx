@@ -81,7 +81,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="top" level={1} title={content.h1} lead={content.heroText} />
+        <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText} />
         <Section id="plans" title={plans?.title} lead={plans?.body}>
           <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
             {free ? (
@@ -99,7 +99,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 price={billingText("$9", "$7.50")}
                 period={t.pricingPerMonth}
                 featured
-                terms={billingText("$7.50/mo billed $90 yearly · Yearly saves 17%.", "Billed $90 a year. Saves 17%.")}
+                terms="Yearly: $90 · Save 17%."
                 features={plusFeatures}
                 action={ask(plusName)}
               >
