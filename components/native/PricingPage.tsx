@@ -16,8 +16,16 @@ type PlanTable = {
   caption: string;
   columns: string[];
   rows: Array<{ cells: string[]; recordKey: string }>;
-  lastCheckedAt?: string;
 };
+
+function billingText(month: string, year: string) {
+  return (
+    <>
+      <span className="monthly-value">{month}</span>
+      <span className="yearly-value">{year}</span>
+    </>
+  );
+}
 
 function sentences(body: string): string[] {
   return body
@@ -86,54 +94,27 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               />
             ) : null}
             {plus ? (
-              <>
-                <PlanCard
-                  name={plusName}
-                  price="$9"
-                  period={t.pricingPerMonth}
-                  billing="month"
-                  featured
-                  terms="$7.50/mo billed $90 yearly · Yearly saves 17%."
-                  features={plusFeatures}
-                  action={ask(plusName)}
-                >
-                  {recommended}
-                </PlanCard>
-                <PlanCard
-                  name={plusName}
-                  price="$7.50"
-                  period={t.pricingPerMonth}
-                  billing="year"
-                  featured
-                  terms="Billed $90 a year. Saves 17%."
-                  features={plusFeatures}
-                  action={ask(plusName)}
-                >
-                  {recommended}
-                </PlanCard>
-              </>
+              <PlanCard
+                name={plusName}
+                price={billingText("$9", "$7.50")}
+                period={t.pricingPerMonth}
+                featured
+                terms={billingText("$7.50/mo billed $90 yearly · Yearly saves 17%.", "Billed $90 a year. Saves 17%.")}
+                features={plusFeatures}
+                action={ask(plusName)}
+              >
+                {recommended}
+              </PlanCard>
             ) : null}
             {pro ? (
-              <>
-                <PlanCard
-                  name={proName}
-                  price="$19"
-                  period={t.pricingPerMonth}
-                  billing="month"
-                  terms="$200/yr · Yearly saves about 12%."
-                  features={proFeatures}
-                  action={ask(proName)}
-                />
-                <PlanCard
-                  name={proName}
-                  price="$16.67"
-                  period={t.pricingPerMonth}
-                  billing="year"
-                  terms="Billed $200 a year. Saves about 12%."
-                  features={proFeatures}
-                  action={ask(proName)}
-                />
-              </>
+              <PlanCard
+                name={proName}
+                price={billingText("$19", "$16.67")}
+                period={t.pricingPerMonth}
+                terms={billingText("$200/yr · Yearly saves about 12%.", "Billed $200 a year. Saves about 12%.")}
+                features={proFeatures}
+                action={ask(proName)}
+              />
             ) : null}
             {pack ? (
               <PlanCard
@@ -174,11 +155,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </tbody>
               </table>
             </div>
-            {table.lastCheckedAt ? (
-              <p className="ss-table-note">
-                {t.pricingTableChecked} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-              </p>
-            ) : null}
           </Section>
         ) : null}
         {faq ? (

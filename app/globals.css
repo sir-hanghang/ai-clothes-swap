@@ -331,16 +331,12 @@
   max-inline-size: 46ch;
 }
 
-/* The contact form: one bounded panel, fields with visible edges. */
+/* The contact form: one column, fields with visible edges. */
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: var(--ss-related);
   margin: 0;
-  padding: var(--space-m-l);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
   max-inline-size: 60ch;
 }
 .contact-fields {
@@ -389,7 +385,7 @@
 .contact-submit {
   appearance: none;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 10px;
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
@@ -462,6 +458,9 @@
 .pricing-table thead th {
   font-size: 0.9375rem;
 }
+.pricing-table thead th:last-child {
+  white-space: nowrap;
+}
 .pricing-table tbody th {
   font-weight: 600;
 }
@@ -469,10 +468,10 @@
 .pricing-table tbody tr:last-child > td {
   border-block-end: 0;
 }
-.ss-table-note {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.8125rem;
+/* Billing changes only the amount and terms, not the plan benefits. */
+.ss-plans-wrap:has(input[value="year"]:checked) .monthly-value,
+.ss-plans-wrap:not(:has(input[value="year"]:checked)) .yearly-value {
+  display: none;
 }
 
 /* The pricing page's plan tools under the cards: restore a purchase by
