@@ -444,7 +444,7 @@ async function handlePayStatus(request, env) {
   const key = paymentSecretKey(env);
   const boundKey = typeof key === "string" ? key : "";
   const keysBound = boundKey.length > 0;
-  const mode = /^s?[kr]_live_/.test(boundKey) ? "live" : "test";
+  const mode = /^(?:sk|rk)_live_/.test(boundKey) ? "live" : "test";
   const project = env.SHIPSITE_PROJECT_ID;
   const products = {};
   if (keysBound) {
