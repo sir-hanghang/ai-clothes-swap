@@ -5,6 +5,7 @@ import { Closing, Faq, PlanCard, Plans, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ResultsWeek from "@/components/native/ResultsWeek";
+import PlanSizes, { type PlanSize } from "@/components/native/PlanSizes";
 import type { NativeRouteProps } from "./registry";
 
 type PlanItem = NonNullable<NativeRouteProps["content"]["sections"][number]["items"]>[number];
@@ -15,21 +16,29 @@ type PlanTable = {
   rows: Array<{ cells: string[]; recordKey: string }>;
 };
 
-function billingText(month: ReactNode, year: ReactNode) {
-  return (
-    <>
-      <span className="monthly-value">{month}</span>
-      <span className="yearly-value">{year}</span>
-    </>
-  );
+/** The body split into its sentences: the first is the card's lead, the rest its small print. */
+function sentences(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+/).filter(Boolean);
 }
 
-function sentences(body: string): string[] {
-  return body
-    .split(/(?<=[.!?])\s+/)
-    .map((sentence) => sentence.trim())
-    .filter(Boolean);
+/** The card's benefit lead (the body's first sentence) and its small print (the counts and formats). */
+function leadAndSmall(item: PlanItem | undefined) {
+  if (!item) return null;
+  const [lead, ...rest] = sentences(item.body);
+  return { lead, small: rest.join(" ") };
 }
+
+const plusSizes: readonly PlanSize[] = [
+  { id: "plus", generations: "40 cloud try-ons a month", price: "$9/mo", unit: "23¢ a try-on" },
+  { id: "plus-annual", generations: "40 cloud try-ons a month", price: "$90/yr", unit: "19¢ a try-on" },
+];
+const proSizes: readonly PlanSize[] = [
+  { id: "pro", generations: "100 cloud try-ons a month", price: "$19/mo", unit: "19¢ a try-on" },
+  { id: "pro-annual", generations: "100 cloud try-ons a month", price: "$200/yr", unit: "17¢ a try-on" },
+];
+const packSizes: readonly PlanSize[] = [
+  { id: "pack-20", generations: "20 cloud try-ons, never expire", price: "$6 once", unit: "30¢ a try-on" },
+];
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -51,24 +60,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const proName = name("Pro", "Pro");
   const packName = name("20 Cloud", "20 Cloud Try-ons");
 
-  const checkout = (id: string, label: string) => (
-    <a className="ss-secondary" href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout="true" data-product={id}>
-      {label}
-    </a>
-  );
   const start = (
     <a className="ss-secondary" href="/">
       {t.asideAction}
     </a>
   );
 
-  const plusFeatures = plus
-    ? sentences(plus.body.replace(/^Recommended\.\s*/, "")).filter((sentence) => !sentence.startsWith("Yearly saves"))
-    : [];
-  const proFeatures = pro
-    ? ["100 cloud try-ons a month", "Priority queue", "Hi-res export (1080px+) good for prints"]
-    : [];
   const freeFeatures = free ? sentences(free.body) : [];
+  const plusCopy = leadAndSmall(plus);
+  const proCopy = leadAndSmall(pro);
+  const packCopy = leadAndSmall(pack);
 
   const recommended = <p className="ss-plan-flag">{t.pricingRecommended}</p>;
 
@@ -78,7 +79,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <main id="main">
         <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText} />
         <Section id="plans" title={plans?.title} lead={plans?.body}>
-          <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
+          <Plans>
             {free ? (
               <PlanCard
                 name={freeName}
@@ -91,35 +92,37 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             {plus ? (
               <PlanCard
                 name={plusName}
-                price={billingText("$9", "$7.50")}
+                price="$9"
                 period={t.pricingPerMonth}
                 featured
-                terms="Yearly: $90 · Save 17%."
-                features={plusFeatures}
-                action={billingText(checkout("plus", `Choose ${plusName}`), checkout("plus-annual", `Choose ${plusName}`))}
               >
                 {recommended}
+                {plusCopy ? <p className="ss-plan-lead">{plusCopy.lead}</p> : null}
+                {plusCopy?.small ? <p className="ss-plan-small">{plusCopy.small}</p> : null}
+                <PlanSizes base="plus" options={plusSizes} buyLabel={`Choose ${plusName}`} />
               </PlanCard>
             ) : null}
             {pro ? (
               <PlanCard
                 name={proName}
-                price={billingText("$19", "$16.67")}
+                price="$19"
                 period={t.pricingPerMonth}
-                terms={billingText("$200/yr · Yearly saves about 12%.", "Billed $200 a year. Saves about 12%.")}
-                features={proFeatures}
-                action={billingText(checkout("pro", `Choose ${proName}`), checkout("pro-annual", `Choose ${proName}`))}
-              />
+              >
+                {proCopy ? <p className="ss-plan-lead">{proCopy.lead}</p> : null}
+                {proCopy?.small ? <p className="ss-plan-small">{proCopy.small}</p> : null}
+                <PlanSizes base="pro" options={proSizes} buyLabel={`Choose ${proName}`} />
+              </PlanCard>
             ) : null}
             {pack ? (
               <PlanCard
                 name={packName}
                 price="$6"
                 period={t.pricingOnce}
-                terms="$0.30 per try-on, never expires, no subscription."
-                features={["For a season of shopping."]}
-                action={checkout("pack-20", `Buy ${packName}`)}
-              />
+              >
+                {packCopy ? <p className="ss-plan-lead">{packCopy.lead}</p> : null}
+                {packCopy?.small ? <p className="ss-plan-small">{packCopy.small}</p> : null}
+                <PlanSizes base="pack" options={packSizes} buyLabel={`Buy ${packName}`} />
+              </PlanCard>
             ) : null}
           </Plans>
           <div className="ss-plan-trust">
