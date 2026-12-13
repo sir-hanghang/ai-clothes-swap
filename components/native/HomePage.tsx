@@ -48,8 +48,7 @@ function ExampleAside({ example }: { example: HomeSection }) {
         <ol className="tryon-steps">
           {example.steps.map((step) => (
             <li key={step.title}>
-              <strong>{step.title}</strong>
-              <span>{inline(step.body)}</span>
+              <strong>{step.title}</strong>{" "}{inline(step.body)}
             </li>
           ))}
         </ol>
@@ -65,6 +64,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const intro: ReactNode = (
     <>
       <p className="lead">{inline(content.heroText)}</p>
+      <small>Last updated <time dateTime="2026-12-13">December 13, 2026</time></small>
       {content.ctas?.length ? (
         <p className="tryon-ctas">
           {content.ctas.map((cta) =>
@@ -108,8 +108,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             );
           }
           return (
-            <Section key={section.id} id={section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
-              {inline(section.body)}
+            <Section key={section.id} id={section.id === "overlay-limits" ? "limits" : section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
+              {section.id === "overlay-limits" ? <div id="overlay-limits">{inline(section.body)}</div> : inline(section.body)}
               {section.id === "overlay-limits" ? <OverlayDiagram /> : null}
             </Section>
           );

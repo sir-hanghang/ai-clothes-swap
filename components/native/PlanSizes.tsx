@@ -4,7 +4,7 @@
 // visitor can buy (a monthly size, a yearly size, a one-time pack) with its
 // cloud try-on generations, price and price per try-on. The column's single
 // buy button charges the row the visitor has picked.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export type PlanSize = {
   id: string;
@@ -34,7 +34,7 @@ export default function PlanSizes({ base, options, buyLabel }: {
                 checked={selected === option.id}
                 onChange={() => setSelected(option.id)}
               />
-              <span className="ss-plan-size-generations">{option.generations}</span>
+              <span className="ss-plan-size-generations"><Allowance tier={option.id} text={option.generations} /></span>
               <span className="ss-plan-size-meta">
                 <span className="ss-plan-size-price">{option.price}</span>
                 <span className="ss-plan-size-unit">{option.unit}</span>
@@ -53,4 +53,30 @@ export default function PlanSizes({ base, options, buyLabel }: {
       </a>
     </div>
   );
+}
+
+
+type PlanAnswer = { tier: string; limits: { metered_units_per_month: number } };
+let catalog: Promise<PlanAnswer[]> | undefined;
+function loadCatalog() {
+  return catalog ??= fetch('/api/pay/plan', { cache: 'no-store' })
+    .then(async response => {
+      if (!response.ok) throw new Error('Plan lookup failed');
+      const data: PlanAnswer & { plans: PlanAnswer[] } = await response.json();
+      return [data, ...data.plans];
+    }).catch(() => { catalog = undefined; return []; });
+}
+
+export function Allowance({ tier, text }: { tier: string; text: string }) {
+  const [amount, setAmount] = useState<number>();
+  useEffect(() => {
+    let active = true;
+    loadCatalog().then(plans => {
+      if (active) setAmount(plans.find(plan => plan.tier === tier)?.limits?.metered_units_per_month);
+    });
+    return () => { active = false; };
+  }, [tier]);
+  if (tier === 'free') return amount === undefined ? '…' : amount === 0 ? text : `${amount} a month`;
+  if (amount === undefined) return text.replace(/\d+(?= (?:cloud try-ons|a month|total))/i, '…');
+  return text.replace(/\d+(?= (?:cloud try-ons|a month|total))/i, String(amount));
 }

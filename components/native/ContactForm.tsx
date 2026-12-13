@@ -26,6 +26,7 @@ export default function ContactForm({ t }: { t: Strings }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
         }),
@@ -51,6 +52,10 @@ export default function ContactForm({ t }: { t: Strings }) {
   return (
     <form data-shipsite-contact className="contact-form" aria-label={t.contactFormLabel} onSubmit={onSubmit}>
       <div className="contact-fields">
+        <p className="contact-field">
+          <label htmlFor="contact-name">Name (optional)</label>
+          <input id="contact-name" name="name" autoComplete="name" maxLength={160} />
+        </p>
         <p className="contact-field">
           <label htmlFor="contact-email">{t.contactEmailLabel}</label>
           <input

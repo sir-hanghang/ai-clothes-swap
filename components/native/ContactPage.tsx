@@ -20,7 +20,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           id="write"
           aside={
             first ? (
-              <div className="contact-aside">
+              <div id="what-to-write" className="contact-aside">
                 <h2>{first.title}</h2>
                 {first.body ? inline(first.body) : null}
               </div>

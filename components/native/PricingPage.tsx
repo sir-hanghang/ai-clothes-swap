@@ -1,3 +1,4 @@
+import { Allowance } from "./PlanSizes";
 // The pricing page: the four plans side by side with the monthly/yearly
 // switch, the comparison table, and the billing questions.
 import type { ReactNode } from "react";
@@ -98,7 +99,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               >
                 {recommended}
                 {plusCopy ? <p className="ss-plan-lead">{plusCopy.lead}</p> : null}
-                {plusCopy?.small ? <p className="ss-plan-small">{plusCopy.small}</p> : null}
+                {plusCopy?.small ? <p className="ss-plan-small"><Allowance tier="plus" text={plusCopy.small} /></p> : null}
                 <PlanSizes base="plus" options={plusSizes} buyLabel={`Choose ${plusName}`} />
               </PlanCard>
             ) : null}
@@ -109,7 +110,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 period={t.pricingPerMonth}
               >
                 {proCopy ? <p className="ss-plan-lead">{proCopy.lead}</p> : null}
-                {proCopy?.small ? <p className="ss-plan-small">{proCopy.small}</p> : null}
+                {proCopy?.small ? <p className="ss-plan-small"><Allowance tier="pro" text={proCopy.small} /></p> : null}
                 <PlanSizes base="pro" options={proSizes} buyLabel={`Choose ${proName}`} />
               </PlanCard>
             ) : null}
@@ -120,7 +121,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 period={t.pricingOnce}
               >
                 {packCopy ? <p className="ss-plan-lead">{packCopy.lead}</p> : null}
-                {packCopy?.small ? <p className="ss-plan-small">{packCopy.small}</p> : null}
+                {packCopy?.small ? <p className="ss-plan-small"><Allowance tier="pack-20" text={packCopy.small} /></p> : null}
                 <PlanSizes base="pack" options={packSizes} buyLabel={`Buy ${packName}`} />
               </PlanCard>
             ) : null}
@@ -157,7 +158,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <tr key={row.recordKey}>
                       <th scope="row">{row.cells[0]}</th>
                       {row.cells.slice(1).map((cell, index) => (
-                        <td key={index}>{cell}</td>
+                        <td key={index}>{row.cells[0] === "Cloud try-ons" ? (
+                          <Allowance tier={["free", "plus", "pro", "pack-20"][index]} text={cell} />
+                        ) : cell}</td>
                       ))}
                     </tr>
                   ))}

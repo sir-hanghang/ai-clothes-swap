@@ -427,10 +427,18 @@ async function handlePayPlan(request, env) {
   if (!plans.length) {
     plans = Object.keys(FALLBACK_ALLOWANCES).map((name) => ({ tier: name, metered_units_per_month: FALLBACK_ALLOWANCES[name], price_usd: FALLBACK_PRICES[name] }));
   }
+  plans = plans.map(plan => ({ ...plan, limits: {
+    metered_units_per_month: plan.metered_units_per_month,
+    unlimited_local_tryons: true,
+  } }));
+  const limits = plans.find(plan => plan.tier === tier)?.limits ?? {
+    metered_units_per_month: FALLBACK_ALLOWANCES[tier] ?? 0, unlimited_local_tryons: true,
+  };
   return json({
     tier,
+    limits,
     credits_remaining: mine?.credits ?? 0,
-    metered_units_per_month: plans.find((entry) => entry.tier === tier)?.metered_units_per_month ?? 0,
+    metered_units_per_month: limits.metered_units_per_month,
     plans,
   });
 }
@@ -467,9 +475,12 @@ async function handleContact(request, env) {
   if (!message || message.length > 10000) return json({ error: "invalid_request", detail: "write a message first" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_request", detail: "add a valid email so we can reply" }, 400);
   const now = Date.now();
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at > ?").bind(email, now - 10 * 60 * 1000).first();
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND (CASE WHEN typeof(created_at) = 'text' THEN unixepoch(created_at)*1000 ELSE created_at END) > ?").bind(email, now - 10 * 60 * 1000).first();
   if ((recent?.n ?? 0) >= 3) return json({ error: "rate_limited", detail: "too many messages from this address just now; try again later" }, 429);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)").bind(crypto.randomUUID(), email, message, now).run();
+  const id = "msg_" + crypto.randomUUID().replaceAll("-", "").slice(-16);
+  const name = typeof body.name === "string" ? body.name.trim().slice(0, 160) : "";
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, email, message, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, "/contact/", JSON.stringify({ name, email, message }), email, message, new Date(now).toISOString()).run();
   return json({ ok: true, stored: true });
 }
 
