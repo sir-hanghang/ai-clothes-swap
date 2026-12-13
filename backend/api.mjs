@@ -293,6 +293,7 @@ async function handleRemaining(request, env) {
 // ── payments ────────────────────────────────────────────────────────────
 
 async function handleCheckout(request, env, url) {
+  if (!env.SHIPSITE_PROJECT_ID) return json({ error: "payment_not_connected" }, 503);
   if (!siteConfig.publicSalesAllowed) return json({ error: "sales_paused" }, 403);
   const key = paymentSecretKey(env);
   if (!key) return json({ error: "payment_not_connected", detail: "no payment key is connected for this environment" }, 503);
@@ -306,13 +307,14 @@ async function handleCheckout(request, env, url) {
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": 1,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pricing/?checkout=cancelled`,
-    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    cancel_url: `${origin}/pricing/?checkout=canceled&plan=${plan}`,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
     "metadata[shipsite_tier_id]": plan,
   };
   if (plan !== PACK_TIER) body["subscription_data[metadata][shipsite_tier_id]"] = plan;
   const result = await stripeRequest(key, "checkout/sessions", body);
   if (!result.ok || !result.data?.url) return json({ error: "payment_not_connected", detail: `the payment provider refused the session: ${result.data?.error?.message ?? result.status}` }, 503);
+  if (wantsHtml(request)) return Response.redirect(result.data.url, 303);
   return json({ checkout_url: result.data.url });
 }
 
@@ -427,7 +429,7 @@ async function handlePayStatus(request, env) {
   const boundKey = typeof key === "string" ? key : "";
   const keysBound = boundKey.length > 0;
   const mode = /^s?[kr]_live_/.test(boundKey) ? "live" : "test";
-  const project = String(env.SHIPSITE_PROJECT_ID ?? "");
+  const project = env.SHIPSITE_PROJECT_ID;
   const products = {};
   if (keysBound) {
     const listed = await stripeRequest(boundKey, "products?active=true&limit=100");

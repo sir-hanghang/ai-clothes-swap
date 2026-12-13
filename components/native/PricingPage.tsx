@@ -1,13 +1,9 @@
 // The pricing page: the four plans side by side with the monthly/yearly
-// switch, the comparison table, and the billing questions. The billing
-// contract has sales paused (release_authority.public_sales is false), so the
-// page sells nothing: no checkout control is rendered — each paid plan's one
-// action is a quiet ask through the contact page, and the free tool is the
-// real action.
-
+// switch, the comparison table, and the billing questions.
+import type { ReactNode } from "react";
 import { Closing, Faq, PlanCard, Plans, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor } from "@/lib/ui-strings";
 import ResultsWeek from "@/components/native/ResultsWeek";
 import type { NativeRouteProps } from "./registry";
 
@@ -19,7 +15,7 @@ type PlanTable = {
   rows: Array<{ cells: string[]; recordKey: string }>;
 };
 
-function billingText(month: string, year: string) {
+function billingText(month: ReactNode, year: ReactNode) {
   return (
     <>
       <span className="monthly-value">{month}</span>
@@ -55,11 +51,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const proName = name("Pro", "Pro");
   const packName = name("20 Cloud", "20 Cloud Try-ons");
 
-  // Each paid plan's action while sales are paused: a quiet ask, not a
-  // checkout. The free plan's action is the tool itself.
-  const ask = (plan: string) => (
-    <a className="ss-quiet" href="/contact/">
-      {formatMessage(t.pricingAskAbout, { name: plan })}
+  const checkout = (id: string, label: string) => (
+    <a className="ss-secondary" href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout="true" data-product={id}>
+      {label}
     </a>
   );
   const start = (
@@ -102,7 +96,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 featured
                 terms="Yearly: $90 · Save 17%."
                 features={plusFeatures}
-                action={ask(plusName)}
+                action={billingText(checkout("plus", `Choose ${plusName}`), checkout("plus-annual", `Choose ${plusName}`))}
               >
                 {recommended}
               </PlanCard>
@@ -114,7 +108,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 period={t.pricingPerMonth}
                 terms={billingText("$200/yr · Yearly saves about 12%.", "Billed $200 a year. Saves about 12%.")}
                 features={proFeatures}
-                action={ask(proName)}
+                action={billingText(checkout("pro", `Choose ${proName}`), checkout("pro-annual", `Choose ${proName}`))}
               />
             ) : null}
             {pack ? (
@@ -124,7 +118,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 period={t.pricingOnce}
                 terms="$0.30 per try-on, never expires, no subscription."
                 features={["For a season of shopping."]}
-                action={ask(packName)}
+                action={checkout("pack-20", `Buy ${packName}`)}
               />
             ) : null}
           </Plans>

@@ -1,4 +1,5 @@
 "use client";
+import { AccountArea } from "../AccountArea";
 
 // The site's shared chrome: the header bar (brand, nav links, phone menu) and
 // the footer (link columns, small print). Every page renders them.
@@ -54,6 +55,7 @@ export function SiteHeader({ config, currentPath, lang }: ChromeProps) {
             </nav>
           ) : null}
           <div className="ss-header-actions">
+            <AccountArea labels={{ signIn: "Sign in with Google" }} />
             {links.length ? (
               <details className="ss-header-menu">
                 <summary aria-label={t.menuOpen}>
