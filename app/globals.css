@@ -126,7 +126,7 @@
 @media (max-width: 860px) {
   .ss-mirror.ss-mirror { grid-template-columns: 1fr; }
 }
-.tryon-panel { display: flex; flex-direction: column; gap: 0.9rem; }
+.tryon-panel { display: flex; flex-direction: column; gap: 0.9rem; text-align: center; }
 .tryon-panel-title {
   margin: 0;
   font-family: var(--font-heading);
@@ -269,7 +269,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   gap: 0.8rem;
   flex: 1;
 }
@@ -290,14 +289,54 @@
 .tryon-note { margin: 0; color: var(--text-muted); font-size: 0.875rem; max-width: 38ch; }
 .tryon-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
 
-/* The worked example beside the photo tips. */
-.tryon-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.tryon-steps li::marker { color: var(--accent); font-family: var(--font-heading); font-weight: 600; }
-.tryon-steps li { display: flex; flex-direction: column; gap: 0.15rem; }
-.tryon-steps strong { font-family: var(--font-heading); }
+/* The worked example beside the photo tips: each step opens with its own
+   numbered line so the stack reads as steps, not a wall. */
+.tryon-steps { counter-reset: step; margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.tryon-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  column-gap: 0.55rem;
+  row-gap: 0.1rem;
+  line-height: 1.5;
+}
+.tryon-steps li::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+.tryon-steps strong { grid-column: 2; font-family: var(--font-heading); }
+.tryon-steps li span { grid-column: 2; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
 .tryon-example h3 { margin: 0 0 0.3rem; }
 .tryon-example > p { margin: 0 0 0.8rem; color: var(--text-muted); }
 .tryon-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; margin: 0.9rem 0 0; }
+
+/* The flow diagram under "Try it on": the tool's own path, drawn in code. */
+.tryon-flow { counter-reset: flowstep; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; margin: 0.9rem 0 0; }
+.tryon-flow-step { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.6rem 0.65rem; display: grid; gap: 0.15rem; align-content: start; }
+.tryon-flow-step::before {
+  counter-increment: flowstep;
+  content: counter(flowstep);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.tryon-flow-step strong { font-family: var(--font-heading); font-size: 0.88rem; }
+.tryon-flow-step span { color: var(--text-muted); font-size: 0.78rem; line-height: 1.4; }
+.tryon-flow-step.tryon-flow-result { border-color: var(--accent); }
+@media (max-width: 860px) {
+  .tryon-flow { grid-template-columns: 1fr 1fr; }
+}
 
 
 @media (max-width: 860px) {
@@ -322,6 +361,12 @@
   color: var(--text-muted);
   font-size: 0.875rem;
 }
+
+/* The doc pages' item lists: the label on its own line, the body under it,
+   so a stack of items reads as items, not one paragraph. */
+.doc-items { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.doc-items li { display: grid; row-gap: 0.1rem; line-height: 1.5; }
+.doc-items li span { color: var(--text-muted); font-size: 0.925rem; line-height: 1.5; }
 
 /* The contact page: the guidance beside the form. */
 .contact-aside h2 {

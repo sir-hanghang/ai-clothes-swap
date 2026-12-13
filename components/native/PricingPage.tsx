@@ -178,6 +178,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ) : null}
         {faq ? (
           <Section id="faq" title={faq.title} lead={faq.body}>
+            <p className="pricing-manage">
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage or cancel your plan
+              </a>
+              <span> — opens the billing portal for your card, where you can change or cancel a subscription any time.</span>
+            </p>
             <Faq items={(content.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}

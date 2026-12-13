@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and purchases",
-      "body": "Paid plans renew through Stripe until cancelled, and you can cancel any time. One-time packs do not renew. Prices and what each plan includes are on [the pricing page](/pricing/); refunds and cancellations follow the [refund policy](/refunds/). Photo handling is described on the [privacy page](/privacy/), and questions reach us through the [contact form](/contact/)."
+      "body": "Paid plans renew through Stripe until cancelled, and you can cancel any time in the billing portal: the Manage plan button on [the pricing page](/pricing/) or the Manage subscription link in your account menu after you sign in. One-time packs do not renew. Prices and what each plan includes are on [the pricing page](/pricing/); refunds and cancellations follow the [refund policy](/refunds/). Photo handling is described on the [privacy page](/privacy/), and questions reach us through the [contact form](/contact/)."
     }
   ],
   "schema": {

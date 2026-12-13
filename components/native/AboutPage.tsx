@@ -2,7 +2,7 @@
 // who runs it — the reading column the article role expects, ending at the
 // tool.
 
-import { Closing, inline, Points, Section } from "@/components/Layout";
+import { Closing, inline, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -49,7 +49,26 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             aside={section.aside?.length ? <FactAside facts={section.aside} /> : undefined}
           >
             {section.body ? inline(section.body) : null}
-            {section.points?.length ? <Points items={section.points} ordered /> : null}
+            {section.points?.length ? (
+              <div className="ss-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">What we check</th>
+                      <th scope="col">What passes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.points.map((point) => (
+                      <tr key={point.title}>
+                        <th scope="row">{point.title}</th>
+                        <td>{point.text}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </Section>
         ))}
         <Closing

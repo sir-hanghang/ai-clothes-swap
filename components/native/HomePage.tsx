@@ -32,6 +32,33 @@ function ExampleAside({ example }: { example: HomeSection }) {
   );
 }
 
+function FlowDiagram() {
+  return (
+    <figure className="tryon-flow" aria-label="How a try-on is made, from two photos to one saved comparison">
+      <div className="tryon-flow-step">
+        <strong>Your photo</strong>
+        <span>front-facing, stays on your device</span>
+      </div>
+      <div className="tryon-flow-step">
+        <strong>The garment image</strong>
+        <span>flat lay or product shot</span>
+      </div>
+      <div className="tryon-flow-step">
+        <strong>The fit</strong>
+        <span>width, height, blend</span>
+      </div>
+      <div className="tryon-flow-step tryon-flow-result">
+        <strong>Side-by-side comparison</strong>
+        <span>made in your browser, nothing uploads</span>
+      </div>
+      <div className="tryon-flow-step">
+        <strong>Download</strong>
+        <span>one picture, saved locally</span>
+      </div>
+    </figure>
+  );
+}
+
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const example = content.sections.find((section) => section.id === "example");
@@ -100,6 +127,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
               {inline(section.body)}
+              {section.id === "tool" ? <FlowDiagram /> : null}
             </Section>
           );
         })}

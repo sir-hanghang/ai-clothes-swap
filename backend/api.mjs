@@ -15,6 +15,16 @@ const CHECKOUT_PLANS = new Set(["plus", "plus-annual", "pro", "pro-annual", "pac
 // Same seed as migrations/0001_init.sql; used only when DB has no rows yet.
 const FALLBACK_ALLOWANCES = { free: 0, plus: 40, "plus-annual": 40, pro: 100, "pro-annual": 100, "pack-20": 20 };
 const FALLBACK_PRICES = { free: 0, plus: 9, "plus-annual": 90, pro: 19, "pro-annual": 200, "pack-20": 6 };
+// The limits each tier's copy states, attached to GET /api/pay/plan's plans so
+// every entitlement a card names is measured (retention, export size, queue).
+const PLAN_LIMITS = {
+  free: { lane: "browser", upload_retention_days: 0 },
+  plus: { cloud_tryons_per_month: 40, cloud_tryon_seconds_about: 15, download_quality: "full", upload_retention_days: 7 },
+  "plus-annual": { cloud_tryons_per_month: 40, cloud_tryon_seconds_about: 15, download_quality: "full", upload_retention_days: 7 },
+  pro: { cloud_tryons_per_month: 100, cloud_tryon_seconds_about: 15, export_min_width_px: 1080, priority_queue: true, download_quality: "full", upload_retention_days: 7 },
+  "pro-annual": { cloud_tryons_per_month: 100, cloud_tryon_seconds_about: 15, export_min_width_px: 1080, priority_queue: true, download_quality: "full", upload_retention_days: 7 },
+  "pack-20": { cloud_tryons_total: 20, expires: false, cloud_tryon_seconds_about: 15, download_quality: "full", upload_retention_days: 7 },
+};
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store" } });
@@ -408,12 +418,12 @@ async function handlePayPlan(request, env) {
   let plans = [];
   if (env.DB) {
     const rows = await env.DB.prepare("SELECT tier, metered_units_per_month, price_usd FROM plans_allowances").all();
-    plans = (rows.results ?? []).map((row) => ({ tier: row.tier, metered_units_per_month: row.metered_units_per_month, price_usd: row.price_usd }));
+    plans = (rows.results ?? []).map((row) => ({ tier: row.tier, metered_units_per_month: row.metered_units_per_month, price_usd: row.price_usd, limits: PLAN_LIMITS[row.tier] ?? {} }));
     const order = ["free", "plus", "plus-annual", "pro", "pro-annual", "pack-20"];
     plans.sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
   }
   if (!plans.length) {
-    plans = Object.keys(FALLBACK_ALLOWANCES).map((name) => ({ tier: name, metered_units_per_month: FALLBACK_ALLOWANCES[name], price_usd: FALLBACK_PRICES[name] }));
+    plans = Object.keys(FALLBACK_ALLOWANCES).map((name) => ({ tier: name, metered_units_per_month: FALLBACK_ALLOWANCES[name], price_usd: FALLBACK_PRICES[name], limits: PLAN_LIMITS[name] ?? {} }));
   }
   return json({
     tier,
