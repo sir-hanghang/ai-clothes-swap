@@ -1,8 +1,7 @@
 // The home page: the fitting-room mirror first. One headline line, then the
 // tool itself, then the hero text as the intro under it with the page's two
 // calls to action, then the page's sections in the order the content carries
-// them — the worked example sits beside the photo tips, and the limits
-// section carries the one action back to the tool.
+// them — the worked example sits beside the photo tips.
 
 import { HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -81,24 +80,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </Section>
             );
           }
-          if (section.id === "limits") {
-            return (
-              <Section
-                key={section.id}
-                id={section.id}
-                title={section.title}
-                aside={
-                  <a className="ss-secondary" href="#tool">
-                    {t.asideAction}
-                  </a>
-                }
-              >
-                {inline(section.body)}
-              </Section>
-            );
-          }
           return (
-            <Section key={section.id} id={section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
+            <Section key={section.id} id={section.id} title={section.title}>
               {inline(section.body)}
             </Section>
           );
