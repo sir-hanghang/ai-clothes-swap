@@ -1049,6 +1049,7 @@
     }
   ],
   "footerNote": "AI Clothes Swap is an independent tool, not affiliated with FASHN or any retailer. Free try-ons run on your own device and nothing is uploaded; paid cloud try-ons are auto-deleted after 7 days. Results are AI-generated previews — check the real fit before you buy.",
+  "contactEmail": "hello@ai-clothes-swap.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1056,6 +1057,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F1ZM81ZZWV",
     "plausible": {
