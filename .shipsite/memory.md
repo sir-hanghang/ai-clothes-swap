@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-12 · Free-first build: owner payment keys are absent and the pricing contract has publicSalesAllowed=false, so there are no checkout controls, no pay products and no webhook; pricing/contact copy says buying opens soon. — why: QA holds "no checkout control when keys do not exist"; /api/pay/status reports keysBound:false and the site never shows a buy button until the owner adds live keys. (from run_685fdc38-444)
 
 ## Open issues
+- 2026-12-13 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_4acd012a-268-infra-qa)
 - 2026-12-12 · Every verify_live run reports "platform sample correction needed: no verified positive upload for Garment photo (keeps the prints)" — expected note, not a failure; the run still passes. — why: QA's own sample file for the Garment photo slot is not verifiable as a positive upload by its script; it keeps the tool prints and marks the step not measured. (from run_685fdc38-444)
 
 ## Lessons

@@ -123,7 +123,7 @@
     },
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, any time, through your account. Cancelling stops the next renewal, and your plan — including its cloud try-ons — keeps working until the end of the period you already paid for. The free tool on your device is not affected."
+      "answer": "Yes, any time. On this page, choose “Manage or cancel your plan” below the plans and sign in with the email you used at checkout — the billing portal opens there, and cancelling stops the next renewal. Your plan — including its cloud try-ons — keeps working until the end of the period you already paid for. The free tool on your device is not affected."
     },
     {
       "question": "Do the try-ons in a pack expire?",
@@ -135,7 +135,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds and cancellations follow the refund policy, linked in the footer. If a cloud result failed or looks wrong, write through the contact form with the photos you used and what you expected, and it gets looked at."
+      "answer": "On Pricing, choose “Manage or cancel your plan” below the plans and sign in with the email you used at checkout. Refunds and cancellations follow the refund policy, linked in the footer. If a cloud result failed or looks wrong, write through the contact form with the photos you used and what you expected, and it gets looked at."
     }
   ],
   "schema": {

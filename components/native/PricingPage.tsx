@@ -124,6 +124,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </Plans>
           <div className="ss-plan-trust">
             <p>
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your plan</a>.{" "}
               Cancel any time — cancelling stops the next charge, and a plan
               keeps working until the end of the period you paid for. Refunds
               follow the{" "}

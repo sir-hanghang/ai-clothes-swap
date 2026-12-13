@@ -385,15 +385,31 @@ async function handleWebhook(request, env) {
 }
 
 async function handlePortal(request, env) {
+  const origin = new URL(request.url).origin;
+  // A plain link opens this route in the browser: answer with a redirect, not JSON.
+  const browser = wantsHtml(request) && (request.headers.get("x-requested-with") ?? "").toLowerCase() !== "fetch";
   const session = await currentSession(env, request);
-  if (!session) return json({ error: "unauthorized" }, 401);
+  if (!session) {
+    if (browser) return Response.redirect(`${origin}/api/auth/google/start?return_to=${encodeURIComponent("/pricing/")}`, 302);
+    return json({ error: "unauthorized" }, 401);
+  }
   const key = paymentSecretKey(env);
-  if (!key) return json({ error: "payment_not_connected", detail: "no payment key is connected for this environment" }, 503);
+  if (!key) {
+    if (browser) return Response.redirect(`${origin}/pricing/?billing=portal_unavailable`, 303);
+    return json({ error: "payment_not_connected", detail: "no payment key is connected for this environment" }, 503);
+  }
   const lookedUp = await stripeRequest(key, `customers?email=${encodeURIComponent(session.email)}&limit=1`);
   const customer = lookedUp.data?.data?.[0]?.id;
-  if (!customer) return json({ error: "payment_not_connected", detail: "no billing customer exists for this account yet" }, 503);
-  const portal = await stripeRequest(key, "billing_portal/sessions", { customer, return_url: `${new URL(request.url).origin}/` });
-  if (!portal.ok || !portal.data?.url) return json({ error: "payment_not_connected", detail: `the provider refused the portal session: ${portal.data?.error?.message ?? portal.status}` }, 503);
+  if (!customer) {
+    if (browser) return Response.redirect(`${origin}/pricing/?billing=no_customer`, 303);
+    return json({ error: "payment_not_connected", detail: "no billing customer exists for this account yet" }, 503);
+  }
+  const portal = await stripeRequest(key, "billing_portal/sessions", { customer, return_url: `${origin}/` });
+  if (!portal.ok || !portal.data?.url) {
+    if (browser) return Response.redirect(`${origin}/pricing/?billing=portal_unavailable`, 303);
+    return json({ error: "payment_not_connected", detail: `the provider refused the portal session: ${portal.data?.error?.message ?? portal.status}` }, 503);
+  }
+  if (browser) return Response.redirect(portal.data.url, 303);
   return json({ portal_url: portal.data.url });
 }
 
