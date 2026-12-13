@@ -1,3 +1,4 @@
+import siteConfig from "../lib/site-config.json" with { type: "json" };
 // The site's own backend (backend contract: WORKER_REQUIRED). The free try-on
 // runs entirely in the visitor's browser and makes no network call; these
 // routes serve the paid cloud lane (one FASHN tryon v1.6 run per use, metered
@@ -292,6 +293,7 @@ async function handleRemaining(request, env) {
 // ── payments ────────────────────────────────────────────────────────────
 
 async function handleCheckout(request, env, url) {
+  if (!siteConfig.publicSalesAllowed) return json({ error: "sales_paused" }, 403);
   const key = paymentSecretKey(env);
   if (!key) return json({ error: "payment_not_connected", detail: "no payment key is connected for this environment" }, 503);
   const plan = url.searchParams.get("plan") ?? "";

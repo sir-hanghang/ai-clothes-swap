@@ -12,6 +12,33 @@ import type { NativeRouteProps } from "./registry";
 
 type HomeSection = NativeRouteProps["content"]["sections"][number];
 
+function OverlayDiagram() {
+  return (
+    <figure>
+      <svg viewBox="0 0 600 158" role="img" aria-label="A front-facing portrait plus a striped shirt, fitted over the same portrait">
+        <defs>
+          <g id="portrait" fill="#b67558">
+            <path d="M-11 44v19Q-46 68-49 86l-9 60H58l-9-60Q46 68 11 63V44" />
+            <ellipse cy="34" rx="21" ry="25" />
+            <path fill="#392d37" d="M-21 36Q-28 5 0 5T21 36L12 20Q0 29-17 28Z" />
+            <path fill="#524558" d="M-28 67Q0 102 28 67L36 146H-36Z" />
+          </g>
+          <pattern id="stripes" patternUnits="userSpaceOnUse" width="12" height="12">
+            <rect width="12" height="12" fill="#176459" />
+            <rect width="12" height="3" fill="#fff5df" />
+          </pattern>
+          <path id="shirt" fill="url(#stripes)" stroke="#134a43" d="M-15 62Q0 86 15 62L43 70 62 99 39 111 34 103 37 146H-37L-34 103-39 111-62 99-43 70Z" />
+        </defs>
+        <use href="#portrait" x="85" />
+        <use href="#shirt" x="300" y="-27" />
+        <use href="#portrait" x="515" />
+        <use href="#shirt" x="515" />
+        <path d="M180 79h24M192 67v24M390 79h35l-12-12m12 12-12 12" stroke="currentColor" strokeWidth="3" fill="none" />
+      </svg>
+    </figure>
+  );
+}
+
 function ExampleAside({ example }: { example: HomeSection }) {
   return (
     <div className="tryon-example">
@@ -46,7 +73,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 {cta.label}
               </a>
             ) : (
-              <a key={cta.href} className="ss-secondary" href={cta.href}>
+              <a key={cta.href} className="ss-secondary" data-shipsite-cta="compare-plans" href={cta.href}>
                 {cta.label}
               </a>
             ),
@@ -83,6 +110,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
               {inline(section.body)}
+              {section.id === "overlay-limits" ? <OverlayDiagram /> : null}
             </Section>
           );
         })}
