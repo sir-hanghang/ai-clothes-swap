@@ -879,9 +879,9 @@
       "Given a person photo and a garment photo, generate a photorealistic photo of the person wearing that garment, preserving the face and the garment's print, shown beside the original for comparison and saving to the visitor's device."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1049,13 +1049,6 @@
     }
   ],
   "footerNote": "AI Clothes Swap is an independent tool, not affiliated with FASHN or any retailer. Free try-ons run on your own device and nothing is uploaded; paid cloud try-ons are auto-deleted after 7 days. Results are AI-generated previews — check the real fit before you buy.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-F1ZM81ZZWV",
     "plausible": {

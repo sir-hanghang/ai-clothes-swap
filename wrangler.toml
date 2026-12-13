@@ -71,7 +71,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-9182ff01-f5a-ai-clothes-swap.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://ai-clothes-swap.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_9182ff01-f5a"
 PAYMENT_PRICE_PLUS = "price_1UluvxR6sy70qZNuefivd3UG"

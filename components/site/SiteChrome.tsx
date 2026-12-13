@@ -8,16 +8,25 @@
 // come from the page's SiteConfig prop — this module never imports
 // lib/site-config itself, so it is safe in any component tree.
 //
-// The site launches free first: no sign-in and no checkout control is shown
-// anywhere in the chrome. A later change turns accounts and payments on.
+// Accounts and payments are on: the header's right end carries the
+// AccountArea (Sign in with Google, then the account menu), and the phone
+// drawer carries it as a list. The pricing page sells with checkout links.
 
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import { Brand, Footer } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string; lang?: string };
+
+/** A billing tier id in the plan's name the visitor reads. */
+function planName(planId: string): string {
+  if (planId === "free") return "Free";
+  if (planId === "pack-20") return "20 Cloud Try-ons";
+  return planId.startsWith("pro") ? "Pro" : "Plus";
+}
 
 /** The header: the brand mark on the left, the nav links grouped beside it,
  * and one drawer on a phone that carries the same links. aria-current comes
@@ -54,6 +63,7 @@ export function SiteHeader({ config, currentPath, lang }: ChromeProps) {
             </nav>
           ) : null}
           <div className="ss-header-actions">
+            <AccountArea planName={planName} />
             {links.length ? (
               <details className="ss-header-menu">
                 <summary aria-label={t.menuOpen}>
@@ -63,6 +73,7 @@ export function SiteHeader({ config, currentPath, lang }: ChromeProps) {
                 </summary>
                 <nav className="ss-header-drawer" aria-label={t.menuOpen}>
                   {links}
+                  <AccountArea layout="list" planName={planName} />
                 </nav>
               </details>
             ) : null}

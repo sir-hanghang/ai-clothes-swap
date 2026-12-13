@@ -69,6 +69,7 @@ const primary = {
   pricingPerMonth: "per month",
   pricingOnce: "one-time",
   pricingAskAbout: "Ask about {name}",
+  pricingBuy: "Get {name}",
   pricingTableChecked: "Prices and allowances last checked",
   contactFormLabel: "Write to us",
   contactEmailLabel: "Your email",

@@ -311,6 +311,14 @@ async function handleCheckout(request, env, url) {
   if (plan !== PACK_TIER) body["subscription_data[metadata][shipsite_tier_id]"] = plan;
   const result = await stripeRequest(key, "checkout/sessions", body);
   if (!result.ok || !result.data?.url) return json({ error: "payment_not_connected", detail: `the payment provider refused the session: ${result.data?.error?.message ?? result.status}` }, 503);
+  // A browser that followed the page's checkout link is sent straight to the
+  // provider's hosted page; API callers get the same URL as JSON.
+  if (wantsHtml(request)) {
+    return new Response(null, {
+      status: 303,
+      headers: { Location: result.data.url, "cache-control": "no-store" },
+    });
+  }
   return json({ checkout_url: result.data.url });
 }
 
