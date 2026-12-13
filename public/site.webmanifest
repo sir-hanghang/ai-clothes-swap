@@ -1,0 +1,16 @@
+{
+  "name": "AI Clothes Swap",
+  "short_name": "AI Clothes Swap",
+  "description": "Swap clothes on your own photo with AI. Free in your browser, no sign up, photos never leave your device. Try multiple outfits and save the comparison.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4eef0",
+  "theme_color": "#f4eef0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

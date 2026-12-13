@@ -1,0 +1,46 @@
+{
+  "title": "Terms of Service – AI Clothes Swap",
+  "description": "The rules for using AI Clothes Swap: what the service does, acceptable use of photos, and subscription terms.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of AI Clothes Swap. By using the site you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "AI Clothes Swap generates try-on photos from a person photo and a garment image you provide. Results are generated images and may contain errors; check them before you rely on them for a purchase. The site is an independent tool and is not affiliated with any clothing brand or model provider named on it."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Only upload photos of yourself or photos you have permission to use. Do not use the tool to impersonate anyone, to swap clothes onto a person without their consent, or to create misleading images of real people."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and purchases",
+      "body": "Paid plans renew through Stripe until cancelled, and you can cancel any time. One-time packs do not renew. Prices and what each plan includes are on [the pricing page](/pricing/); refunds and cancellations follow the [refund policy](/refunds/). Photo handling is described on the [privacy page](/privacy/), and questions reach us through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

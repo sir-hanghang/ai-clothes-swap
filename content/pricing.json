@@ -1,0 +1,177 @@
+{
+  "title": "AI Clothes Swap Pricing – Plans from $9/mo",
+  "description": "AI Clothes Swap pricing: the free try-on runs in your browser, Plus is $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
+  "h1": "Simple pricing",
+  "heroText": "Every plan starts from the same free tool: swap clothes in your browser without signing in and save the comparison. The plans add cloud try-ons — photorealistic renders finished in about 15 seconds — and buying opens soon; until then every try-on here is free.",
+  "ctas": [
+    {
+      "label": "Swap clothes free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ask about a plan",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Buying is not open yet: the plans below are priced as they will be when it opens, and the free tool needs no plan or account. Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Try on in your browser, no sign-up needed. Full side-by-side download, a few seconds a try-on, on a laptop or a phone."
+        },
+        {
+          "title": "Plus — $9/mo · $7.50/mo billed $90 yearly",
+          "body": "Recommended. The entry plan: 40 photorealistic cloud try-ons a month, each finished in about 15 seconds. Full-quality download. Yearly saves 17%."
+        },
+        {
+          "title": "Pro — $19/mo · $200/yr",
+          "body": "100 cloud try-ons a month, priority queue, and hi-res export (1080px+) good for prints. Yearly saves about 12%."
+        },
+        {
+          "title": "20 Cloud Try-ons — $6 once",
+          "body": "$0.30 per try-on, never expires, no subscription. For a season of shopping."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row each, so you can compare at a glance.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Plus",
+          "Pro",
+          "20 Cloud Try-ons"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/mo ($90/yr)",
+              "$19/mo ($200/yr)",
+              "$6 once"
+            ],
+            "status": "working",
+            "recordKey": "price-row"
+          },
+          {
+            "cells": [
+              "Speed",
+              "Seconds, in your browser",
+              "About 15 seconds",
+              "About 15 seconds, priority queue",
+              "About 15 seconds"
+            ],
+            "status": "working",
+            "recordKey": "speed-row"
+          },
+          {
+            "cells": [
+              "Cloud try-ons",
+              "None",
+              "40 a month",
+              "100 a month",
+              "20 total, never expire"
+            ],
+            "status": "working",
+            "recordKey": "quota-row"
+          },
+          {
+            "cells": [
+              "Hi-res export (1080px+)",
+              "No",
+              "No",
+              "Yes",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "hires-row"
+          },
+          {
+            "cells": [
+              "Renews",
+              "Never",
+              "Monthly or yearly",
+              "Monthly or yearly",
+              "Never"
+            ],
+            "status": "working",
+            "recordKey": "renew-row"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on paying, cancelling and refunds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the yearly price work?",
+      "answer": "The yearly plan is one charge up front: Plus is $90 a year and Pro is $200 a year. That works out cheaper per month than paying monthly — Plus saves 17%, Pro about 12%. Your monthly allowance stays the same either way."
+    },
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, any time, through your account. Cancelling stops the next renewal, and your plan — including its cloud try-ons — keeps working until the end of the period you already paid for. The free tool on your device is not affected."
+    },
+    {
+      "question": "Do the try-ons in a pack expire?",
+      "answer": "No. The $6 pack is a one-time purchase of 20 cloud try-ons that stay in your account until you use them, with no monthly renewal. If you find yourself buying it every month, a Plus subscription is cheaper."
+    },
+    {
+      "question": "What happens if I run out of cloud try-ons?",
+      "answer": "Your cloud results are finished as usual until the allowance is used, then the tool tells you plainly and points you to a bigger plan — or you can keep going free in your browser, which takes a few seconds per result."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds and cancellations follow the refund policy, linked in the footer. If a cloud result failed or looks wrong, write through the contact form with the photos you used and what you expected, and it gets looked at."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Clothes Swap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "9",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

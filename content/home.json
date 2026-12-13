@@ -1,0 +1,96 @@
+{
+  "title": "AI Clothes Swap – Swap Clothes on Your Photo",
+  "description": "Upload a photo of yourself and a garment image, get a photorealistic try-on beside your original photo, and save it free without signing in.",
+  "h1": "AI Clothes Swap",
+  "heroText": "Swap clothes on your own photo: add a picture of yourself and a garment image, and get a photorealistic picture of you wearing it. The result sits beside your original photo so you can compare, and you save it on your device without signing in.",
+  "ctas": [
+    {
+      "label": "Swap clothes now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Try it on",
+      "body": "The tool keeps your photo and lays the garment image over it — you set how wide it sits, how high on your body and how strongly it blends — then puts the try-on beside your original at the same scale, as one picture you can download. A free try-on is made entirely in your browser: nothing uploads, and no account is needed."
+    },
+    {
+      "id": "photo-tips",
+      "title": "Pick two good photos",
+      "body": "The result is only as good as the two pictures you give it. Three things matter most.",
+      "items": [
+        {
+          "title": "Your photo",
+          "body": "Stand facing the camera in even light, arms slightly away from your body. A plain pose gives the try-on the cleanest read of your shape."
+        },
+        {
+          "title": "The garment image",
+          "body": "A flat lay or a straight-on product shot on a plain background works best, with the whole garment visible and nothing covering it."
+        },
+        {
+          "title": "Prints and colour",
+          "body": "Stripes, logos and patterns carry over to the result, so a sharp, well-lit garment image matters more than a high resolution one."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A swap, step by step",
+      "body": "Here is the whole job, start to saved file.",
+      "steps": [
+        {
+          "title": "Add both photos",
+          "body": "Choose a front-facing photo of yourself and a flat lay of the shirt you are deciding on. Both stay on your device."
+        },
+        {
+          "title": "Fit and run the try-on",
+          "body": "Set the garment's width on your body, how high it sits and how strongly it blends, then run it: the try-on lands beside your original at the same scale in a few seconds."
+        },
+        {
+          "title": "Save it",
+          "body": "Download the side-by-side picture and send it to a friend for a second opinion before you order. Want the next outfit? Keep your photo and swap in another garment image."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What to expect",
+      "body": "A free try-on is made in your browser in a few seconds, on a laptop or a phone, and your photos never leave the device. It is not a video tool and it does not do unrestricted editing: one garment, one photo, one comparison, fitted with the controls the tool gives you. When you want a photorealistic render instead, paid plans add cloud try-ons that finish in about 15 seconds — buying opens soon, and until then nothing here is for sale. Read the details on [the pricing page](/pricing/), and the method behind the results on [our about page](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Clothes Swap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Browser-based virtual try-on: swap a garment onto a photo of yourself and save a side-by-side comparison.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "AI Clothes Swap"
+      },
+      {
+        "@type": "WebSite",
+        "name": "AI Clothes Swap",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

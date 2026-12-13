@@ -1,0 +1,1039 @@
+{
+  "title": "AI Clothes Swap – Swap Clothes on Your Photo, Free & No Sign Up",
+  "description": "Swap clothes on your own photo with AI. Free in your browser, no sign up, photos never leave your device. Try multiple outfits and save the comparison.",
+  "brandName": "AI Clothes Swap",
+  "domain": "ai-clothes-swap.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Clothes Swap – Swap Clothes on Your Photo",
+    "description": "Upload a photo of yourself and a garment image, get a photorealistic try-on beside your original photo, and save it free without signing in.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Clothes Swap",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b9a6c99c50c38c4396fc1d4a8a8111a43c47c6f157d7546a01f300de95eff8cc",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:a40bd9aac8463f61ccfcaa822e0fc4117c79670e8fb02abc57ef1a876714aa61",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Clothes Swap Pricing – Plans from $9/mo",
+    "description": "Try on free on your device, or buy speed: Plus $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "818e2309cb92ad985b165b767855dc4e6e02dc1b882e432fd6b69b40c813bcd7",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:f58634c827cd5c8d1fc623d92b867b22dcd006533634f760f287f298bdb5d934",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About AI Clothes Swap",
+    "description": "Who runs AI Clothes Swap, how a try-on result is made on your device, and what the tool deliberately does not do.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b510d008aa8a14dd38ab4c0fbdaae04b7311e8976266e573192a584a8fd68429",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6eb68dc5c03d5ffab81820c510e0b492504c5710db1a9054fd55cde721c6dcf7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact AI Clothes Swap",
+    "description": "Write to AI Clothes Swap about a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e89d88caaa2c8ce7d0033f5d970128546cec84cb6cad375b84fc8c5bf029f110",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bd987821ff827c766d6d21bd34199c3bf4fd87b6e436cbef328e714e16a525ea",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – AI Clothes Swap",
+    "description": "Free try-ons never leave your device. Paid cloud try-ons are auto-deleted after 7 days. No ad or tracking cookies.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "23faea86e4d07d9a24c97a956e76370077898fc09a069342c9cf736a198ba4d7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5056ae02065fe1c0c165c33dc4ef81220a2da0276e7582085ff6e2eb45338bd6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – AI Clothes Swap",
+    "description": "The rules for using AI Clothes Swap: what the service does, acceptable use of photos, and subscription terms.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0a4214ea41beaf9ec00bc47a1ce0ea4d6be9063e5c63198d0e2d66711b80c1b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0ce043c9fd5e44519cadc76dbf92da6248db4c145614cdabc068b574a659674a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Refund & Cancel – AI Clothes Swap",
+    "description": "How to cancel a plan, what each plan charges, and how to ask AI Clothes Swap for a refund through the contact form.",
+    "index": false,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1f33696237b01a8cd224a0f4b82f9938ecee43b5e2c27c5a51e369ed06e4d1dc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bd5ed51bc8447b876677486e103d38132ce27a61870e240df2f5fbf01ca35133",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies – AI Clothes Swap",
+    "description": "What cookies AI Clothes Swap sets, what it does not, and how to control them in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies – AI Clothes Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "79b9459b4b61e5fa89290c08de57dd06b0367328a99e559ee1391871736c9238",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6132aaa8f92a3bfeb11999402a56bb2143bd27925b9b18522ade223688a1c8ef",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund – AI Clothes Swap",
+    "description": "Looking for a refund on AI Clothes Swap? The refund and cancellation policy lives on our refunds page.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund – AI Clothes Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "79d29d9123551115e280bc2f749326373a4a14316e8a06685a6efef8c443c253",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:602e6fee36a32440549f89eb1310e02f01c83bd609fe4388e2c2512ac5be8878",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  }
+],
+  "nav": [
+  {
+    "label": "AI Clothes Swap",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f4eef0",
+  "surface": "#ffffff",
+  "text": "#24121a",
+  "accent": "#b3123f",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "photo-tips",
+    "example",
+    "limits",
+    "back-to-tool",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f4eef0",
+    "surface": "#ffffff",
+    "text": "#24121a",
+    "accent": "#b3123f",
+    "secondary": "#6e2a3c",
+    "gradient": {
+      "angle": 180,
+      "from": "#ecd4db",
+      "to": "#e1acbb"
+    },
+    "font": "'Karla', 'Segoe UI', Arial, sans-serif",
+    "headingFont": "'Archivo', 'Helvetica Neue', Arial, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.95,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "See it on you first.",
+    "lede": "Upload a photo of yourself and any garment — try it on in your browser, free, and save the side-by-side."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑标题，读作工具名，标题下直接是工具，上方无任何其他元素",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "白色对分镜卡：左半两个带边框上传位（Person photo / Garment photo）上下叠放，右半结果屏；三个",
+                "source": "tool",
+                "capability": "tryon",
+                "motion": "运行时镜缝上有命名阶段的一根进度条与步骤小点；结果在右屏就位时短促淡入（prefers-reduced-motion 直"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "photo-tips"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "example"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "一个链接回本页工具，文案用工具自己的动词：Try on a garment now，指向 #tool",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "source": "tool",
+                  "capability": "tryon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "photo-tips"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "how-it-works",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "what-it-does-not-do"
+        },
+        {
+          "type": "prose",
+          "source": "who-runs-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-to-write",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "photos"
+        },
+        {
+          "type": "prose",
+          "source": "accounts-and-payments"
+        },
+        {
+          "type": "prose",
+          "source": "messages-and-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "subscriptions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cancel"
+        },
+        {
+          "type": "prose",
+          "source": "charges"
+        },
+        {
+          "type": "prose",
+          "source": "request"
+        },
+        {
+          "type": "prose",
+          "source": "before-you-write"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-set"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-dont"
+        },
+        {
+          "type": "prose",
+          "source": "controlling"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "policy"
+        },
+        {
+          "type": "prose",
+          "source": "question"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "tryon",
+    "title": "Try it on",
+    "jtbd": "Given a person photo and a garment photo, generate a photorealistic photo of the person wearing that garment, preserving the face and the garment's print, shown beside the original for comparison and saving to the visitor's device.",
+    "inputs": [
+      {
+        "id": "person-photo",
+        "kind": "file",
+        "label": "Person photo (keeps your face)",
+        "required": true
+      },
+      {
+        "id": "garment-photo",
+        "kind": "file",
+        "label": "Garment photo (keeps the prints)",
+        "required": true
+      },
+      {
+        "id": "fit-w",
+        "kind": "number",
+        "label": "Fine-tune w (advanced)"
+      },
+      {
+        "id": "fit-y",
+        "kind": "number",
+        "label": "Fine-tune y (advanced)"
+      },
+      {
+        "id": "fit-o",
+        "kind": "number",
+        "label": "Fine-tune o (advanced)"
+      }
+    ],
+    "output": {
+      "label": "Side-by-side try-on photo",
+      "description": "Original beside the try-on result, downloadable as one image to the visitor's device."
+    },
+    "acceptance": [
+      {
+        "id": "tryon-happy-path",
+        "given": {
+          "fit-w": "42"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "data:image"
+          }
+        ],
+        "files": {
+          "person-photo": {
+            "name": "person.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          },
+          "garment-photo": {
+            "name": "garment.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "tryon-missing-garment",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add the garment photo"
+          }
+        ],
+        "files": {
+          "person-photo": {
+            "name": "person.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "tryon-corrupt-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "not-contains",
+            "value": "data:image"
+          }
+        ],
+        "files": {
+          "person-photo": {
+            "name": "broken.png",
+            "mimeType": "text/plain",
+            "base64": "c2FtcGxlIHRleHQ="
+          },
+          "garment-photo": {
+            "name": "garment.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "tryon-progress",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Loading the model"
+          }
+        ],
+        "files": {
+          "person-photo": {
+            "name": "person.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          },
+          "garment-photo": {
+            "name": "garment.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Paid cloud try-ons send the photos to the site's server and are auto-deleted after 7 days; the free lane never uploads."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a person photo and a garment photo, generate a photorealistic photo of the person wearing that garment, preserving the face and the garment's print, shown beside the original for comparison and saving to the visitor's device."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "7a334324aa78c8822f347136f190823fee9cc8403e262b0cc754041b39f91728",
+  "assetPlan": [
+  {
+    "path": "/images/entities/price-row.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/speed-row.svg",
+    "subject": "Speed",
+    "purpose": "",
+    "alt": "Speed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "speed-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/quota-row.svg",
+    "subject": "Cloud try-ons",
+    "purpose": "",
+    "alt": "Cloud try-ons",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "quota-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hires-row.svg",
+    "subject": "Hi-res export (1080px+)",
+    "purpose": "",
+    "alt": "Hi-res export (1080px+)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hires-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renew-row.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "renew-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#F4EEF0; --surface:#FFFFFF; --surface-alt:#EFE5E9;\n  --text:#24121A; --accent:#B3123F; --accent-deep:#7C0C2B; --accent-hover:#960F34;\n  --secondary:#6E2A3C; --line:#D9C6CE; --radius:10px;\n  --background:var(--background); --font-heading:'Archivo',system-ui,sans-serif; --font-body:'Karla',system-ui,sans-serif;\n}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}\nh1,h2,h3,.ss-brand-name{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.01em}\n \n.ss-primary{background:var(--accent);color:#fff;font-family:var(--font-heading);font-weight:600;border:0;border-radius:var(--radius);min-height:48px;padding:0 1.5rem;cursor:pointer;transition:background 150ms ease}\n.ss-primary:hover{background:var(--accent-hover)}\n.ss-primary:active{background:var(--accent-deep)}\n.ss-primary[aria-disabled=\"true\"]{background:var(--accent);opacity:.45;cursor:not-allowed}\n.ss-primary:disabled{background:var(--accent);opacity:.45;cursor:not-allowed}\n \n.ss-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius);min-height:48px;padding:0 1.25rem;cursor:pointer;transition:background 150ms ease}\n.ss-secondary:hover{background:var(--surface-alt)}\n.ss-secondary:active{background:#E5D6DC}\n.ss-secondary[aria-disabled=\"true\"],.ss-secondary:disabled{opacity:.45;cursor:not-allowed}\na.ss-quiet{text-decoration:underline;color:var(--accent);min-height:24px;display:inline-block}\na.ss-quiet:hover{color:var(--accent-deep)}\n \n.ss-drop{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);min-height:120px;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;transition:border-color 150ms ease,background 150ms ease}\n.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:var(--surface-alt)}\n.ss-drop .ss-choose{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 1rem;cursor:pointer}\n.ss-drop .ss-choose:hover{border-color:var(--accent);color:var(--accent)}\n.ss-drop figcaption,.ss-drop .ss-filename{font-size:var(--text-small,0.875rem);overflow-wrap:anywhere}\n \n.ss-field-control,.ss-field select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-height:44px;padding:0 .75rem;font:inherit;color:var(--text)}\n.ss-field select{appearance:none;background-image:none;background-repeat:no-repeat;background-position:right .75rem center;padding-right:2rem}\n.ss-field-control:hover,.ss-field select:hover{border-color:var(--accent)}\n.ss-field-control:disabled,.ss-field select:disabled{opacity:.45;cursor:not-allowed}\n \n.ss-field input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}\n.ss-field input[type=range]::-webkit-slider-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n.ss-field input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n.ss-field output{font-variant-numeric:tabular-nums;min-width:3ch}\ninput[type=checkbox],input[type=radio]{accent-color:var(--accent);min-width:20px;min-height:20px}\n \n.ss-primary:focus-visible,.ss-secondary:focus-visible,.ss-quiet:focus-visible,.ss-drop:focus-visible,.ss-field-control:focus-visible,.ss-field select:focus-visible,.ss-field input[type=range]:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}\n \n.ss-mirror{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--accent);border-radius:var(--radius);overflow:hidden}\n.ss-mirror>*{background:var(--surface);padding:1rem}\n@media (max-width:640px){.ss-mirror{grid-template-columns:1fr}}\n@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "tryon"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "AI Clothes Swap",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds & cancel",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Refund",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Clothes Swap is an independent tool, not affiliated with FASHN or any retailer. Free try-ons run on your own device and nothing is uploaded; paid cloud try-ons are auto-deleted after 7 days. Results are AI-generated previews — check the real fit before you buy."
+}
