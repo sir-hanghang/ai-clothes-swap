@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-13 · Sales are on: Stripe test products/prices exist for all 5 tiers (plus $9/mo, plus-annual $90/yr, pro $19/mo, pro-annual $200/yr, pack-20 $6 one-time, tagged with this site's shipsite_project_id prj_9182ff01-f5a), checkou — why: Supersedes the 2026-12-12 free-first decision: the owner connected the payment platform, Google sign-in and the domain; run_build_check passed with checkout links (data-shipsite-checkout) on every tier and data-shipsite-google-login in the header. (from run_e9d1820c-a8f)
 - 2026-12-12 · Free-first build: owner payment keys are absent and the pricing contract has publicSalesAllowed=false, so there are no checkout controls, no pay products and no webhook; pricing/contact copy says buying opens soon. — why: QA holds "no checkout control when keys do not exist"; /api/pay/status reports keysBound:false and the site never shows a buy button until the owner adds live keys. (from run_685fdc38-444)
 
 ## Open issues

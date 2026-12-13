@@ -455,13 +455,62 @@ async function handleContact(request, env) {
 
 // ── the site's own event collector ──────────────────────────────────────
 // The measurement kit posts page_view / tool steps here (fetch or
-// sendBeacon); the in-page record it keeps is the one the platform reads,
-// so the Worker only has to answer — a 404 on every page load reads as a
-// broken site. A visitor who opens the address gets a page, not raw JSON.
+// sendBeacon); the Worker keeps them in the D1 bound as DB, table
+// shipsite_events (owner-accounts.md: id "evt_" + 16 hex, name, path, props,
+// occurred_at, sid) — the conversion check counts visits and results from
+// them, so a row thrown away is a step the owner never sees. A visitor who
+// opens the address gets a page, not raw JSON.
 
-async function handleEventsPost(request) {
-  try { await request.text(); } catch { /* sendBeacon bodies can be odd */ }
+const EVENT_ID = /^evt_[0-9a-f]{16}$/;
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+// The four the Worker writes itself, with the "evs_" id prefix. A browser
+// post that answers one is refused: the revenue record stays the Worker's.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+async function handleEventsPost(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    try { await request.text(); } catch { /* sendBeacon bodies can be odd */ }
+    return json({ ok: true });
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name) || WORKER_ONLY_EVENTS.has(name)) {
+    return json({ error: "invalid_event", detail: "the event name is not one this collector accepts" }, 400);
+  }
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const row = {
+    id: EVENT_ID.test(body?.id) ? body.id : `evt_${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("")}`,
+    name,
+    path: typeof body?.path === "string" ? body.path.slice(0, 512) : "",
+    props: JSON.stringify(props).slice(0, 4096),
+    occurred_at: typeof body?.occurred_at === "string" && !Number.isNaN(Date.parse(body.occurred_at)) ? body.occurred_at : new Date().toISOString(),
+    sid: typeof body?.sid === "string" ? body.sid.slice(0, 64) : "",
+  };
+  if (env.DB) {
+    try {
+      await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid)
+        .run();
+    } catch {
+      // A page's own event must never read as a broken site: the row is lost,
+      // the answer stays good.
+    }
+  }
   return json({ ok: true });
+}
+
+// The trust line beside the offer shows this week's real results: the count
+// of task_complete events of the last 7 days, automated probes excluded.
+function handleResultsWeek(request, env) {
+  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  return env.DB
+    ? env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ? AND props NOT LIKE '%\"probe\":true%' AND props NOT LIKE '%\"probe\":1%'")
+        .bind(weekAgo)
+        .first()
+        .then((row) => json({ results: row?.n ?? 0, window: "7d" }))
+    : Promise.resolve(json({ results: 0, window: "7d" }));
 }
 
 function handleEventsGet() {
@@ -496,8 +545,9 @@ export async function handleApiRequest(request, env) {
     case "GET /api/pay/status": return handlePayStatus(request, env);
     case "GET /api/pay/portal": return handlePortal(request, env);
     case "POST /api/_site/contact": return handleContact(request, env);
-    case "POST /api/_site/events": return handleEventsPost(request);
+    case "POST /api/_site/events": return handleEventsPost(request, env);
     case "GET /api/_site/events": return handleEventsGet();
+    case "GET /api/_site/results-week": return handleResultsWeek(request, env);
     default:
       return json({ error: "not_found", detail: `${route} is not a route this site serves` }, 404);
   }

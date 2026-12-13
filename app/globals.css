@@ -437,6 +437,24 @@
   font-weight: 600;
 }
 
+/* The trust line beside the offer: real cancel/refund terms and this
+   week's real result count (rendered by the page only when there is one). */
+.ss-plan-trust {
+  margin-block-start: var(--space-md);
+  max-inline-size: 60ch;
+  font-size: 0.9375rem;
+  color: var(--muted, inherit);
+  display: grid;
+  gap: var(--space-2xs);
+}
+.ss-plan-trust p {
+  margin: 0;
+}
+.ss-results-week {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The comparison table: real table lines are the one place lines belong. */
 .pricing-table > table {
   border-collapse: collapse;

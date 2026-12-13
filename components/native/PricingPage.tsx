@@ -8,6 +8,7 @@
 import { Closing, Faq, PlanCard, Plans, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import ResultsWeek from "@/components/native/ResultsWeek";
 import type { NativeRouteProps } from "./registry";
 
 type PlanItem = NonNullable<NativeRouteProps["content"]["sections"][number]["items"]>[number];
@@ -127,6 +128,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               />
             ) : null}
           </Plans>
+          <div className="ss-plan-trust">
+            <p>
+              Cancel any time — cancelling stops the next charge, and a plan
+              keeps working until the end of the period you paid for. Refunds
+              follow the{" "}
+              <a href="/refunds/">refund &amp; cancel policy</a>; a failed
+              result is remade or refunded through the contact form.
+            </p>
+            <ResultsWeek />
+          </div>
         </Section>
         {comparison && table ? (
           <Section id="comparison" title={comparison.title} lead={comparison.body}>
