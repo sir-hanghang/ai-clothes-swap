@@ -23,7 +23,21 @@
     {
       "id": "before-you-write",
       "title": "Before you ask",
-      "body": "If a result looked wrong, it is often the input, not the charge. The free path already runs on your device and gives you the same task at no cost, so nothing is lost by trying again with a better photo: shoot the garment as a flat lay on a plain background, keep the person's pose close to the original photo, and compare the new result beside it. Every result you make, free or paid, is yours to save on your device, so you keep the pictures even after a refund."
+      "body": "If a result looked wrong, it is often the input, not the charge. The free path already runs on your device and gives you the same task at no cost, so nothing is lost by trying again with a better photo:",
+      "items": [
+        {
+          "title": "Flat lay",
+          "body": "Shoot the garment as a flat lay on a plain background."
+        },
+        {
+          "title": "Same pose",
+          "body": "Keep the person's pose close to the original photo, and compare the new result beside it."
+        },
+        {
+          "title": "Yours to keep",
+          "body": "Every result you make, free or paid, is yours to save on your device, so you keep the pictures even after a refund."
+        }
+      ]
     }
   ],
   "faq": [
