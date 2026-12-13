@@ -103,6 +103,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <PlanSizes base="plus" options={plusSizes} buyLabel={`Choose ${plusName}`} />
               </PlanCard>
             ) : null}
+          </Plans>
+          <Plans>
             {pro ? (
               <PlanCard
                 name={proName}
@@ -126,7 +128,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </PlanCard>
             ) : null}
           </Plans>
-          <div className="ss-plan-trust">
+          <div className="ss-plan-trust ss-head">
             <p>
               <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your plan</a>.{" "}
               Cancel any time — cancelling stops the next charge, and a plan

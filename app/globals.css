@@ -264,12 +264,12 @@
 .tryon-dot[data-done="true"] { background: var(--accent); }
 
 /* The result screen: nothing stands in for a result before there is one. */
+.tryon-result-panel { text-align: center; }
 .tryon-screen {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   gap: 0.8rem;
   flex: 1;
 }
@@ -290,11 +290,7 @@
 .tryon-note { margin: 0; color: var(--text-muted); font-size: 0.875rem; max-width: 38ch; }
 .tryon-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
 
-/* The worked example beside the photo tips. */
-.tryon-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.tryon-steps li::marker { color: var(--accent); font-family: var(--font-heading); font-weight: 600; }
-.tryon-steps li { line-height: 1.5; }
-.tryon-steps strong { font-family: var(--font-heading); }
+/* The worked example after the photo tips. */
 .tryon-example h3 { margin: 0 0 0.3rem; }
 .tryon-example > p { margin: 0 0 0.8rem; color: var(--text-muted); }
 .tryon-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; margin: 0.9rem 0 0; }
@@ -442,7 +438,6 @@
    week's real result count (rendered by the page only when there is one). */
 .ss-plan-trust {
   margin-block-start: var(--space-md);
-  max-inline-size: 60ch;
   font-size: 0.9375rem;
   color: var(--muted, inherit);
   display: grid;

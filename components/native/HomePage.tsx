@@ -1,9 +1,9 @@
 // The home page: the fitting-room mirror first. One headline line, then the
 // tool itself, then the hero text as the intro under it with the page's two
 // calls to action, then the page's sections in the order the content carries
-// them — the worked example sits beside the photo tips.
+// them — the worked example sits after the photo tips.
 
-import { HeroTool, inline, Points, Section } from "@/components/Layout";
+import { Closing, HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { ReactNode } from "react";
@@ -39,19 +39,13 @@ function OverlayDiagram() {
   );
 }
 
-function ExampleAside({ example }: { example: HomeSection }) {
+function WorkedExample({ example }: { example: HomeSection }) {
   return (
     <div className="tryon-example">
       <h3 id="example-title">{example.title}</h3>
       {example.body ? <p>{inline(example.body)}</p> : null}
       {example.steps?.length ? (
-        <ol className="tryon-steps">
-          {example.steps.map((step) => (
-            <li key={step.title}>
-              <strong>{step.title}</strong>{" "}{inline(step.body)}
-            </li>
-          ))}
-        </ol>
+        <Points ordered items={example.steps.map(step => ({ title: step.title, text: step.body }))} />
       ) : null}
     </div>
   );
@@ -91,7 +85,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <TryonTool t={t} />
         </HeroTool>
         {content.sections.map((section) => {
-          // The worked example is rendered beside the photo tips below, in
+          // The worked example is rendered after the photo tips below, in
           // the order the content carries it.
           if (section.id === "example") return null;
           if (section.id === "photo-tips") {
@@ -101,19 +95,31 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 id={section.id}
                 title={section.title}
                 lead={section.body}
-                aside={example ? <ExampleAside example={example} /> : undefined}
               >
-                {section.items?.length ? <Points items={section.items} /> : null}
+                {section.items?.length ? (
+                  <div className="ss-scroll"><table className="ss-table" aria-labelledby="photo-tips-title">
+                    <tbody>
+                      {section.items.map(item => (
+                        <tr key={item.title}>
+                          <th scope="row">{inline(item.title)}</th>
+                          <td>{inline(item.body)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table></div>
+                ) : null}
+                {example ? <WorkedExample example={example} /> : null}
               </Section>
             );
           }
           return (
             <Section key={section.id} id={section.id === "overlay-limits" ? "limits" : section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
-              {section.id === "overlay-limits" ? <div id="overlay-limits">{inline(section.body)}</div> : inline(section.body)}
+              {section.id === "overlay-limits" ? <div className="ss-head"><p id="overlay-limits" className="ss-lead text-balance">{inline(section.body)}</p></div> : inline(section.body)}
               {section.id === "overlay-limits" ? <OverlayDiagram /> : null}
             </Section>
           );
         })}
+        <Closing id="try-it" title="Ready to try it on?" action={<a className="ss-primary" href="#tool">Add both photos</a>} />
       </main>
       <SiteFooter config={config} />
     </>
