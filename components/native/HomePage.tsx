@@ -81,7 +81,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section key={section.id} id={section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
               {inline(section.body)}
             </Section>
           );
