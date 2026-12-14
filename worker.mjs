@@ -158,8 +158,70 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Production only: a visitor on the www alias of the configured canonical
+// host (NEXT_PUBLIC_SITE_URL) is sent to the canonical host once,
+// permanently, for static public pages only. Every guard is deliberate:
+// - non-production (the preview, the dev Worker) never redirects, and only
+//   idempotent GET/HEAD page loads are moved;
+// - the canonical URL must be a clean https apex-or-subdomain root, and the
+//   request must be plain https with no port — anything uncertain
+//   (localhost, IPs, *.workers.dev, a pathed or non-https site URL, a
+//   request that is already on the canonical host or an unrelated host)
+//   is skipped, never redirected;
+// - only the static page shape (slash-free segments, robots.txt,
+//   sitemap.xml) qualifies, and API, sign-in, payment, billing and admin
+//   paths are excluded by name, as is any URL carrying an OAuth or
+//   checkout parameter (code, token, state, session_id), so a redirect can
+//   never strip or replay a credential.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Stylesheet recovery for the public hashed build assets. A cached deploy
+// can still reference a hashed CSS file the current asset directory no
+// longer ships (a propagation gap or a mid-deploy visitor); the 404 then
+// breaks every page's styling. Production GETs of the public hashed CSS
+// paths cache each served stylesheet, and only an exact cached copy of the
+// same URL is restored in place of a 404 — nothing else is ever rewritten.
+// Storage never blocks delivery: any cache failure returns the original
+// response untouched, and all security headers are applied by the caller
+// afterwards either way.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
@@ -167,9 +229,30 @@ export default {
       const headers = apiSecurityHeaders(new Headers(apiResponse.headers), request.url, env);
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
     }
+    // Static public pages only, after the custom /api routes: the redirect
+    // helper's own pattern excludes API, payment, auth, account and
+    // credential-bearing URLs, and it only ever runs in production for the
+    // canonical host's www twin (the preview never redirects).
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) {
+      const headers = new Headers({ Location: hostRedirect, "Cache-Control": "public, max-age=3600" });
+      // security_headers: every https answer, a redirect included, carries
+      // Strict-Transport-Security and nosniff.
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      headers.set("X-Content-Type-Options", "nosniff");
+      return new Response(null, { status: 301, headers });
+    }
+
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    // Stylesheet recovery: the execution context lets the cache fill run in
+    // waitUntil, and awaiting retainedStyle before the headers are applied
+    // means a restored cached style is the response whose status and headers
+    // (200, text/css, immutable) are read below, not the 404 it replaces.
+    const assetResponse = await retainedStyle(request, response, env, ctx);
+
+    const url = new URL(request.url);
+    const headers = new Headers(assetResponse.headers);
+    const cacheControl = cacheControlFor(url.pathname, assetResponse.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -208,7 +291,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(assetResponse.status);
+    return new Response(assetResponse.body, { status, statusText: status === assetResponse.status ? assetResponse.statusText : "Permanent Redirect", headers });
   },
 };
