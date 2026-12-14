@@ -78,7 +78,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText} />
+        <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText}>
+          <small>Last updated <time dateTime="2026-12-14">December 14, 2026</time></small>
+        </Section>
         <Section id="plans" title={plans?.title} lead={plans?.body}>
           <Plans>
             {free ? (
