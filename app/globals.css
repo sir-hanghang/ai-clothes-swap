@@ -586,3 +586,16 @@
 .ss-plan-size-unit {
   color: var(--text-muted);
 }
+
+/* The pricing comparison table has five columns of prose. The layout kit
+   lets a table inside .ss-scroll fill its container, which on a phone lets
+   the auto table layout crush one column to a few pixels. Give every cell
+   a readable floor instead: the table then grows past the viewport and the
+   kit's overflow-x: auto scrolls it, as the kit intends for wide tables. */
+.pricing-table th,
+.pricing-table td {
+  min-width: 7.5rem;
+}
+.pricing-table tbody th {
+  min-width: 9rem;
+}
