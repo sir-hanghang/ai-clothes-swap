@@ -531,6 +531,21 @@
 .ss-plan-sizes > .ss-secondary {
   inline-size: 100%;
 }
+/* The entry offer leads the column's buy area; the tier's own sizes sit under
+   it as the comparison, introduced by one short line. */
+.ss-plan-entry {
+  inline-size: 100%;
+  margin-block-start: var(--space-xs);
+}
+.ss-plan-entry-note {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.ss-plan-entry-alt {
+  margin: 0;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
 .ss-plan-size-list {
   display: grid;
   gap: var(--space-2xs);
