@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap Pricing – Plans from $9/mo",
   "description": "AI Clothes Swap pricing: the free try-on runs in your browser, Plus is $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
   "h1": "Simple pricing",
-  "heroText": "Every plan starts from the same free tool: swap clothes in your browser without signing in and save the comparison. The plans add cloud try-ons — photorealistic renders — and buying opens soon; until then every try-on here is free.",
+  "heroText": "Every plan starts from the same free tool: swap clothes in your browser without signing in and save the comparison. The plans add cloud try-ons — photorealistic renders that come back in about 15 seconds. Pick a plan below, or keep using the free tool as long as you like.",
   "ctas": [
     {
       "label": "Swap clothes free",
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Buying is not open yet: the plans below are priced as they will be when it opens, and the free tool needs no plan or account. Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop.",
+      "body": "Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop. Checkout is live and secure: you pay through Stripe and can manage or cancel your plan on this page at any time. The free tool needs no plan or account.",
       "items": [
         {
           "title": "Free — $0",
