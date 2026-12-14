@@ -1054,6 +1054,7 @@
   "analyticsTags": {
     "ga4": "G-F1ZM81ZZWV",
     "clarity": "zsg9b8nde6",
+    "cloudflare": "c710af4b833541b6b92ccd5b969b4495",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "ai-clothes-swap.com"
