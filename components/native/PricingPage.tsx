@@ -74,13 +74,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
   const recommended = <p className="ss-plan-flag">{t.pricingRecommended}</p>;
 
-  // The entry offer (the pricing contract's lowest-friction paid way in) leads
-  // the featured column's buy area, where the visitor decides between the pack
-  // and a subscription; it is stated once on the page. Its label and numbers
-  // come from the pack's own approved copy.
-  const entryLabel = pack ? `Get ${pack.title}` : `Get ${packName} — $6 once`;
-  const entryNote = `${packSizes[0].generations} — ${packSizes[0].unit}, no subscription.`;
-
+  // One buy call to action per column: the entry offer keeps its own pack
+  // card with its single checkout control, and every column's buy button
+  // charges the size row the visitor has picked.
   return (
     <>
       <SiteHeader config={config} />
@@ -109,12 +105,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 {recommended}
                 {plusCopy ? <p className="ss-plan-lead">{plusCopy.lead}</p> : null}
                 {plusCopy?.small ? <p className="ss-plan-small"><Allowance tier="plus" text={plusCopy.small} /></p> : null}
-                <PlanSizes
-                  base="plus"
-                  options={plusSizes}
-                  buyLabel={`Choose ${plusName}`}
-                  entryOffer={{ label: entryLabel, note: entryNote, subLabel: `Or subscribe to ${plusName}:` }}
-                />
+                <PlanSizes base="plus" options={plusSizes} buyLabel={`Choose ${plusName}`} />
               </PlanCard>
             ) : null}
           </Plans>

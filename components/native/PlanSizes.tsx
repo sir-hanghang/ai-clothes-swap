@@ -11,42 +11,20 @@ export type PlanSize = {
   generations: string;
   price: string;
   unit: string;
+  /** This row's own buy label, e.g. the entry offer's "Get 20 Cloud Try-ons — $6 once". */
+  buyLabel?: string;
 };
 
-export type EntryOffer = {
-  /** The entry offer's own buy label, e.g. "Get 20 Cloud Try-ons — $6 once". */
-  label: string;
-  /** The contract's real numbers behind it (what you get, per-try-on price). */
-  note?: string;
-  /** Marks the tier's own sizes below as the comparison to the entry offer. */
-  subLabel?: string;
-};
-
-export default function PlanSizes({ base, options, buyLabel, entryOffer }: {
+export default function PlanSizes({ base, options, buyLabel }: {
   base: string;
   options: readonly PlanSize[];
   buyLabel: string;
-  entryOffer?: EntryOffer;
 }) {
   const [selected, setSelected] = useState(options[0]?.id ?? "");
   const current = options.find((option) => option.id === selected) ?? options[0];
   if (!current) return null;
   return (
     <div className="ss-plan-sizes">
-      {entryOffer ? (
-        <>
-          <a
-            className="ss-primary ss-plan-entry"
-            href="/api/pay/checkout?plan=pack-20"
-            data-shipsite-checkout="true"
-            data-product="pack-20"
-          >
-            {entryOffer.label}
-          </a>
-          {entryOffer.note ? <span className="ss-plan-entry-note">{entryOffer.note}</span> : null}
-          {entryOffer.subLabel ? <p className="ss-plan-entry-alt">{entryOffer.subLabel}</p> : null}
-        </>
-      ) : null}
       <ul className="ss-plan-size-list">
         {options.map((option) => (
           <li key={option.id} data-shipsite-plan-option="true" data-product={option.id}>

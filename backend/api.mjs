@@ -233,6 +233,24 @@ async function handleLogout(request, env) {
   return json({ signed_in: false, signedIn: false }, { headers: new Headers() });
 }
 
+// ── restore purchase ────────────────────────────────────────────────────
+// A guest who bought on one device gets the same entitlement back on
+// another: this route sends them through Google sign-in — the only identity
+// the site verifies — and then matches the session's email against paid
+// orders server-side. Nothing is granted here or from any return URL;
+// entitlements stay granted by the payment webhook alone. This route only
+// reads and redirects to a page whose header already shows the tier.
+async function handleRestore(request, env) {
+  const origin = new URL(request.url).origin;
+  const session = await currentSession(env, request);
+  if (!session) {
+    return Response.redirect(`${origin}/api/auth/google/start?return_to=${encodeURIComponent("/pricing/")}`, 302);
+  }
+  const rawTier = await tierForEmail(env, session.email);
+  const tier = normalizedTier(rawTier);
+  return Response.redirect(`${origin}${tier !== "free" ? `/pricing/?restored=${encodeURIComponent(tier)}` : "/pricing/?restored=none"}`, 302);
+}
+
 // ── tryon cloud lane ────────────────────────────────────────────────────
 
 async function handleTryonCloud(request, env) {
@@ -553,7 +571,7 @@ function handleEventsGet() {
 
 // ── router ──────────────────────────────────────────────────────────────
 
-const NEEDS_DB = new Set(["GET /api/auth/me", "GET /api/auth/google/callback", "POST /api/auth/logout", "POST /api/tryon/cloud", "GET /api/tryon/remaining", "GET /api/pay/return", "POST /api/pay/webhook", "POST /api/_site/contact"]);
+const NEEDS_DB = new Set(["GET /api/auth/me", "GET /api/auth/google/callback", "POST /api/auth/logout", "POST /api/tryon/cloud", "GET /api/tryon/remaining", "GET /api/pay/return", "GET /api/pay/restore", "POST /api/pay/webhook", "POST /api/_site/contact"]);
 
 export async function handleApiRequest(request, env) {
   const url = new URL(request.url);
@@ -575,6 +593,7 @@ export async function handleApiRequest(request, env) {
     case "GET /api/pay/plan": return handlePayPlan(request, env);
     case "GET /api/pay/status": return handlePayStatus(request, env);
     case "GET /api/pay/portal": return handlePortal(request, env);
+    case "GET /api/pay/restore": return handleRestore(request, env);
     case "POST /api/_site/contact": return handleContact(request, env);
     case "POST /api/_site/events": return handleEventsPost(request, env);
     case "GET /api/_site/events": return handleEventsGet();
