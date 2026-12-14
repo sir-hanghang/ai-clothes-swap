@@ -49,7 +49,7 @@ export default function PlanSizes({ base, options, buyLabel }: {
         data-shipsite-checkout="true"
         data-product={current.id}
       >
-        {buyLabel}
+        {buyLabel} — {current.price}
       </a>
     </div>
   );
@@ -67,6 +67,8 @@ function loadCatalog() {
     }).catch(() => { catalog = undefined; return []; });
 }
 
+// The contract text is always shown as written; the catalog answer may only
+// replace its number with the tier's real measured allowance, never mask it.
 export function Allowance({ tier, text }: { tier: string; text: string }) {
   const [amount, setAmount] = useState<number>();
   useEffect(() => {
@@ -76,7 +78,7 @@ export function Allowance({ tier, text }: { tier: string; text: string }) {
     });
     return () => { active = false; };
   }, [tier]);
-  if (tier === 'free') return amount === undefined ? '…' : amount === 0 ? text : `${amount} a month`;
-  if (amount === undefined) return text.replace(/\d+(?= (?:cloud try-ons|a month|total))/i, '…');
+  if (amount === undefined) return text;
+  if (tier === 'free') return amount === 0 ? text : `${amount} a month`;
   return text.replace(/\d+(?= (?:cloud try-ons|a month|total))/i, String(amount));
 }
