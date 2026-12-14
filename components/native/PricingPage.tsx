@@ -75,8 +75,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const recommended = <p className="ss-plan-flag">{t.pricingRecommended}</p>;
 
   // The entry offer (the pricing contract's lowest-friction paid way in) leads
-  // every subscription column's buy area; the tier's own sizes follow as the
-  // comparison. Its label and numbers come from the pack's own approved copy.
+  // the featured column's buy area, where the visitor decides between the pack
+  // and a subscription; it is stated once on the page. Its label and numbers
+  // come from the pack's own approved copy.
   const entryLabel = pack ? `Get ${pack.title}` : `Get ${packName} — $6 once`;
   const entryNote = `${packSizes[0].generations} — ${packSizes[0].unit}, no subscription.`;
 
@@ -130,7 +131,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   base="pro"
                   options={proSizes}
                   buyLabel={`Choose ${proName}`}
-                  entryOffer={{ label: entryLabel, note: entryNote, subLabel: `Or subscribe to ${proName}:` }}
                 />
               </PlanCard>
             ) : null}
