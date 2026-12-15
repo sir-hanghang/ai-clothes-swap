@@ -78,6 +78,11 @@
           "body": "Download the side-by-side picture and send it to a friend for a second opinion before you order. Want the next outfit? Keep your photo and swap in another garment image."
         }
       ]
+    },
+    {
+      "id": "about",
+      "title": "About AI Clothes Swap",
+      "body": "Curious who runs this tool and how results are tested? The [About AI Clothes Swap](/about/) page answers both, and says what the tool deliberately does not do."
     }
   ],
   "schema": {
