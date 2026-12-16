@@ -34,7 +34,7 @@
     {
       "id": "privacy",
       "title": "Do my photos leave my device?",
-      "body": "Yes — they stay there. The free try-on runs entirely in your browser: your photos never leave your device, and there is nothing to sign up for in the first place."
+      "body": "Not for a free try-on. Your browser combines the two photos on your device without uploading them. If you choose a cloud try-on, your photos are uploaded for processing. See our [privacy policy](/privacy/)."
     },
     {
       "id": "tool",

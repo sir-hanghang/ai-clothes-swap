@@ -2,7 +2,7 @@
   "title": "About AI Clothes Swap",
   "description": "Who runs AI Clothes Swap, how a try-on result is made on your device, how we test it, and what the tool deliberately does not do.",
   "h1": "About AI Clothes Swap",
-  "heroText": "AI Clothes Swap is an independent site run by its owner, built for one job: helping you decide whether a garment suits you before you order it.",
+  "heroText": "About ai clothes swap: this tool is built for one job — helping you decide whether a garment suits you before you order it.",
   "ctas": [
     {
       "label": "Try a free swap",
@@ -16,9 +16,18 @@
       "title": "How a result is made",
       "body": "You give the tool a photo of yourself and a garment image, and the try-on is composed entirely in your browser on your own device: the garment image is fitted over your photo at the width, height and blend you set, and the finished comparison is back in a few seconds. Your photos are never uploaded for a free result, and the output is a side-by-side picture you save locally. Because the fitting runs in the page itself, it works the same on a laptop and a phone. Paid plans instead run a photorealistic try-on in the cloud, which is what their results add.",
       "aside": [
-        { "label": "Uploaded for a free result", "value": "Nothing" },
-        { "label": "Time to a finished comparison", "value": "A few seconds" },
-        { "label": "Where the result is saved", "value": "On your device" }
+        {
+          "label": "Uploaded for a free result",
+          "value": "Nothing"
+        },
+        {
+          "label": "Time to a finished comparison",
+          "value": "A few seconds"
+        },
+        {
+          "label": "Where the result is saved",
+          "value": "On your device"
+        }
       ]
     },
     {
@@ -31,10 +40,22 @@
       "title": "How we test it",
       "body": "Every claim above is checked against the tool as it ships, with real inputs of both kinds visitors bring: a model photo with a flat-lay garment image, and an ordinary phone photo of someone wearing a printed top. Each check runs the full flow from choosing the photos to saving the result — no shortcut through a demo — and the same run is repeated in a desktop browser and on a mid-range Android phone.",
       "points": [
-        { "title": "Both inputs preview first", "text": "the person photo and the garment image each show a preview before the try-on starts." },
-        { "title": "A recognisable result", "text": "the side-by-side keeps the person and the garment readable at the fit you set." },
-        { "title": "A save that matches", "text": "the downloaded file opens on its own and looks like what the page showed." },
-        { "title": "Desktop and phone", "text": "the same flow completes on both, in seconds, with no upload step." }
+        {
+          "title": "Both inputs preview first",
+          "text": "the person photo and the garment image each show a preview before the try-on starts."
+        },
+        {
+          "title": "A recognisable result",
+          "text": "the side-by-side keeps the person and the garment readable at the fit you set."
+        },
+        {
+          "title": "A save that matches",
+          "text": "the downloaded file opens on its own and looks like what the page showed."
+        },
+        {
+          "title": "Desktop and phone",
+          "text": "the same flow completes on both, in seconds, with no upload step."
+        }
       ]
     },
     {
