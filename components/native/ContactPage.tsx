@@ -31,7 +31,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </Section>
         {rest.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            {section.body ? inline(section.body) : null}
+            {section.body ? <p>{inline(section.body)}</p> : null}
           </Section>
         ))}
         <Closing
