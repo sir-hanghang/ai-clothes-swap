@@ -24,7 +24,7 @@
     {
       "id": "comparison",
       "title": "From two photos to one comparison",
-      "body": "Add a front-facing photo of yourself and a garment image. The tool lays the garment over your photo at the same scale and saves one picture with your original beside the try-on, so you can judge the fit at a glance before you order."
+      "body": "Add a front-facing photo of yourself and a garment image. The tool overlays the garment image on your photo in the browser; you adjust the garment width, the vertical position and the blend opacity, and it saves one picture with your original beside the try-on, so you can judge the fit at a glance before you order."
     },
     {
       "id": "overlay-limits",
@@ -39,7 +39,7 @@
     {
       "id": "tool",
       "title": "Try it with your photos",
-      "body": "On this page, choose your person photo and a single garment image, set the overlay’s width, height and blend, then save the same-scale original and try-on comparison."
+      "body": "On this page, you overlay the garment image on your person photo in the browser: adjust the garment width, the vertical position and the blend opacity, then save a side-by-side of the original and the try-on."
     },
     {
       "id": "photo-tips",
@@ -71,7 +71,7 @@
         },
         {
           "title": "Fit and run the try-on",
-          "body": "Set the garment's width on your body, how high it sits and how strongly it blends, then run it: the try-on lands beside your original at the same scale in a few seconds."
+          "body": "Overlay the garment image on your person photo: set the garment width, the vertical position and the blend opacity, then run it. The try-on lands beside your original at the same scale in a few seconds."
         },
         {
           "title": "Save it",

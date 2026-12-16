@@ -14,15 +14,11 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "You give the tool a photo of yourself and a garment image, and the try-on is composed entirely in your browser on your own device: the garment image is fitted over your photo at the width, height and blend you set, and the finished comparison is back in a few seconds. Your photos are never uploaded for a free result, and the output is a side-by-side picture you save locally. Because the fitting runs in the page itself, it works the same on a laptop and a phone. Paid plans instead run a photorealistic try-on in the cloud, which is what their results add.",
+      "body": "You give the tool a photo of yourself and a garment image, and the try-on is composed entirely in your browser on your own device: you overlay the garment image on your person photo and fit it with the garment width, the vertical position and the blend opacity. Your photos are never uploaded for a free result, and the output is a side-by-side picture you save locally. Because the fitting runs in the page itself, it works the same on a laptop and a phone. Paid plans instead run a photorealistic try-on in the cloud, which is what their results add.",
       "aside": [
         {
           "label": "Uploaded for a free result",
           "value": "Nothing"
-        },
-        {
-          "label": "Time to a finished comparison",
-          "value": "A few seconds"
         },
         {
           "label": "Where the result is saved",
@@ -54,7 +50,7 @@
         },
         {
           "title": "Desktop and phone",
-          "text": "the same flow completes on both, in seconds, with no upload step."
+          "text": "the same flow completes on both, with no upload step."
         }
       ]
     },
