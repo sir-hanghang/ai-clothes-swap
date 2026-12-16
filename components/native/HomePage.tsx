@@ -47,6 +47,16 @@ function WorkedExample({ example }: { example: HomeSection }) {
       {example.steps?.length ? (
         <Points ordered items={example.steps.map(step => ({ title: step.title, text: step.body }))} />
       ) : null}
+      <figure className="tryon-example-figure">
+        <img
+          src="/images/example-swatch.png"
+          alt="Two fabric swatch panels side by side, joined by a narrow seam"
+          width={1200}
+          height={420}
+          loading="lazy"
+        />
+        <figcaption>The comparison the tool makes: your photo on one side, the try-on on the other</figcaption>
+      </figure>
     </div>
   );
 }
@@ -81,7 +91,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="tryon-hero" title={content.h1} intro={intro}>
+        <HeroTool id="tryon-hero" title={content.h1} intro={intro} className="[&_h1]:text-display lg:[&_h1]:text-5 [&_h1]:text-balance">
           <TryonTool t={t} />
         </HeroTool>
         {content.sections.map((section) => {

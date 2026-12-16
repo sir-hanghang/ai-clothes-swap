@@ -599,3 +599,30 @@
 .pricing-table tbody th {
   min-width: 9rem;
 }
+
+/* The worked-example figure on the home page: the swatch pair the tool's
+   output mirrors, centred under the prose, no wider than a reading column. */
+.tryon-example-figure { margin: 1.4rem auto 0; max-inline-size: min(100%, 60ch); }
+.tryon-example-figure img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  border-radius: var(--radius-md, 10px);
+}
+.tryon-example-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* The reading measure: the layout kit's default (--ss-measure: 80ch) runs
+   76-84 characters a line at this site's 18px body copy (measured on /,
+   /about/ and /privacy/). Set on main rather than :root so it wins over
+   app/frame.css's own :root declaration whatever order the stylesheets
+   load in; prose lines land inside the 45-75 range. */
+main { --ss-measure: 56ch; }
+/* The kit's leads (.ss-lead) are sized by frame.css's own --ss-lead (880px ≈ 68ch),
+   not by --ss-measure, which left / paragraphs at 78-85 cpl. Put leads inside the
+   same reading measure; smaller leads (privacy's 47ch) are untouched. */
+main .ss-lead { max-inline-size: var(--ss-measure); }

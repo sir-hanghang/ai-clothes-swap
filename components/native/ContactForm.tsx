@@ -52,11 +52,11 @@ export default function ContactForm({ t }: { t: Strings }) {
   return (
     <form data-shipsite-contact className="contact-form" aria-label={t.contactFormLabel} onSubmit={onSubmit}>
       <div className="contact-fields">
-        <p className="contact-field">
+        <div className="contact-field">
           <label htmlFor="contact-name">Name (optional)</label>
           <input id="contact-name" name="name" autoComplete="name" maxLength={160} />
-        </p>
-        <p className="contact-field">
+        </div>
+        <div className="contact-field">
           <label htmlFor="contact-email">{t.contactEmailLabel}</label>
           <input
             id="contact-email"
@@ -67,11 +67,11 @@ export default function ContactForm({ t }: { t: Strings }) {
             placeholder="you@example.com"
           />
           <span className="contact-hint">{t.contactEmailHint}</span>
-        </p>
-        <p className="contact-field">
+        </div>
+        <div className="contact-field">
           <label htmlFor="contact-message">{t.contactMessageLabel}</label>
           <textarea id="contact-message" name="message" required rows={6} />
-        </p>
+        </div>
       </div>
       <div className="contact-actions">
         <button
