@@ -1,3 +1,4 @@
+import {validPhoto,readCloudBody} from "./photos.mjs";
 import siteConfig from "../lib/site-config.json" with { type: "json" };
 // The site's own backend (backend contract: WORKER_REQUIRED). The free try-on
 // runs entirely in the visitor's browser and makes no network call; these
@@ -77,18 +78,21 @@ async function priceFor(env, tier) {
 }
 
 async function remainingFor(env, email) {
-  const rawTier = await tierForEmail(env, email);
-  const tier = normalizedTier(rawTier);
-  const isPack = tier === PACK_TIER;
-  const period = isPack ? "pack" : currentPeriod();
-  const allowance = await allowanceFor(env, rawTier);
-  const counter = env.DB
-    ? await env.DB.prepare("SELECT cloud_tryons_used, pack_credits_remaining FROM usage_counters WHERE account_email = ? AND period_month = ?").bind(email, period).first()
-    : null;
-  const credits = isPack
-    ? Math.max(0, counter?.pack_credits_remaining ?? 0)
-    : Math.max(0, allowance - (counter?.cloud_tryons_used ?? 0));
-  return { tier, rawTier, credits, resetsOn: isPack ? null : nextResetIso() };
+  const month = currentPeriod();
+  const rows = (await env.DB.prepare(`SELECT tier, count(*) AS n FROM orders
+    WHERE buyer_email=? AND status='paid' GROUP BY tier ORDER BY max(rowid) DESC`).bind(email).all()).results;
+  const sub = rows.find(r => SUBSCRIPTION_TIERS.has(r.tier))?.tier;
+  const packs = rows.find(r => r.tier === PACK_TIER)?.n ?? 0;
+  async function used(period) {
+    const row = await env.DB.prepare(`SELECT (SELECT count(*) FROM cloud_jobs
+      WHERE email=?1 AND period=?2 AND state='completed') + COALESCE((SELECT cloud_tryons_used
+      FROM usage_counters WHERE account_email=?1 AND period_month=?2),0) AS n`).bind(email,period).first();
+    return row.n;
+  }
+  const monthly = sub ? Math.max(0, await allowanceFor(env,sub) - await used(month)) : 0;
+  const bank = packs ? Math.max(0, packs * await allowanceFor(env,PACK_TIER) - await used('pack')) : 0;
+  const rawTier = sub || (packs ? PACK_TIER : 'free');
+  return {tier:normalizedTier(rawTier),rawTier,credits:monthly+bank,period:monthly ? month : 'pack',resetsOn:sub ? nextResetIso() : null};
 }
 
 function paymentSecretKey(env) {
@@ -107,6 +111,7 @@ async function stripeRequest(key, path, body) {
 
 async function fashnRequest(env, path, body) {
   const response = await fetch(`https://api.fashn.ai/v1/${path}`, {
+    redirect: "error", signal: AbortSignal.timeout(30000),
     method: body ? "POST" : "GET",
     headers: { Authorization: `Bearer ${env.FASHN_API_KEY}`, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -244,68 +249,79 @@ async function handleRestore(request, env) {
   const origin = new URL(request.url).origin;
   const session = await currentSession(env, request);
   if (!session) {
-    return Response.redirect(`${origin}/api/auth/google/start?return_to=${encodeURIComponent("/pricing/")}`, 302);
+    return Response.redirect(`${origin}/api/auth/google/start?return_to=${encodeURIComponent("/?restored=check")}`, 302);
   }
   const rawTier = await tierForEmail(env, session.email);
   const tier = normalizedTier(rawTier);
-  return Response.redirect(`${origin}${tier !== "free" ? `/pricing/?restored=${encodeURIComponent(tier)}` : "/pricing/?restored=none"}`, 302);
+  return Response.redirect(`${origin}${tier !== "free" ? `/?restored=${encodeURIComponent(tier)}` : "/?restored=none"}`, 302);
 }
 
 // ── tryon cloud lane ────────────────────────────────────────────────────
 
 async function handleTryonCloud(request, env) {
   const session = await currentSession(env, request);
-  if (!session) return json({ error: "unauthorized", detail: "sign in to use cloud try-ons" }, 401);
-  const body = await readJson(request);
-  if (!body) return json({ error: "invalid_request", detail: "the body must be JSON" }, 400);
-
-  // Polling / fetching the result of a job already submitted: never metered.
-  if (body.job_id) {
-    if (!env.FASHN_API_KEY) return json({ error: "fashn_not_connected", detail: "FASHN_API_KEY not set; connect it in Studio" }, 503);
-    const run = await fashnRequest(env, `runs/${encodeURIComponent(String(body.job_id))}`);
-    if (!run.ok && run.status !== 404) return json({ error: "fashn_error", detail: `FASHN refused the poll: ${run.status}` }, 502);
-    const data = run.data ?? {};
-    const output = Array.isArray(data.output) && data.output.length ? String(data.output[0]) : null;
-    const credits = await remainingFor(env, session.email);
-    return json({ job_id: String(body.job_id), status: typeof data.status === "string" ? data.status : "unknown", result_url: data.status === "completed" ? output : null, credits_remaining: credits.credits });
+  if (!session) return json({error:'unauthorized'},401);
+  if (!env.FASHN_API_KEY?.trim()) return json({error:'api_key_missing'},503);
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) return json({error:'forbidden'},403);
+  const body = await readCloudBody(request);
+  const token = body?.job_id;
+  if (typeof token !== 'string' || !/^[a-f0-9-]{36}$/.test(token)) return json({error:'invalid_request'},400);
+  const {email} = session;
+  const db = env.DB;
+  const query = (sql,...args) => db.prepare(sql).bind(...args,email,token);
+  const key = ' WHERE email=? AND token=?';
+  const active = key + " AND state='pending'";
+  const lookup = () => query('SELECT state,prediction FROM cloud_jobs'+key).first();
+  const waiting = () => json({status:'processing',job_id:token},202);
+  const failed = async () => {
+    await query("UPDATE cloud_jobs SET state='failed'"+active).run();
+    return json({status:'failed',error:'cloud_failed'},502);
+  };
+  await db.prepare("UPDATE cloud_jobs SET state='failed' WHERE email=? AND state='pending' AND started<?").bind(email,Date.now()-600000).run();
+  let job = await lookup();
+  if (!job) {
+    const {model_image,garment_image} = body;
+    if (!model_image && !garment_image) return json({error:'not_found'},404);
+    if (!validPhoto(model_image) || !validPhoto(garment_image)) return json({error:'invalid_photo'},400);
+    // A single pending slot serializes quota decisions across tabs and retries.
+    const claim = await db.prepare(`INSERT OR IGNORE INTO cloud_jobs(email,token,period,state,started)
+      VALUES(?,?,'','pending',?)`).bind(email,token,Date.now()).run();
+    if (!claim.meta.changes) return await lookup() ? waiting() : json({error:'busy'},409);
+    const balance = await remainingFor(env,email);
+    if (!balance.credits) {
+      await query('DELETE FROM cloud_jobs'+active).run();
+      return json({error:'no_credits'},402);
+    }
+    try {
+      const run = await fashnRequest(env,'run',{model_name:'tryon-v1.6',inputs:{model_image,garment_image,return_base64:true,output_format:'jpeg'}});
+      const id = run.data?.id;
+      if (!run.ok || typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,200}$/.test(id)) return failed();
+      await query('UPDATE cloud_jobs SET prediction=?,period=?'+active,id,balance.period).run();
+      return waiting();
+    } catch { return failed(); }
   }
-
-  const rawTier = await tierForEmail(env, session.email);
-  if (rawTier === "free") return json({ error: "upgrade_required", detail: "cloud try-ons need a paid plan; the free try-on runs in your browser" }, 402);
-  if (!env.FASHN_API_KEY) return json({ error: "fashn_not_connected", detail: "FASHN_API_KEY not set; connect it in Studio" }, 503);
-
-  const person = typeof body.person_image_url === "string" ? body.person_image_url : "";
-  const garment = typeof body.garment_image_url === "string" ? body.garment_image_url : "";
-  if (!person || !garment) return json({ error: "invalid_request", detail: "person_image_url and garment_image_url are required" }, 400);
-  if (!/^https:\/\//.test(person) || !/^https:\/\//.test(garment)) return json({ error: "invalid_request", detail: "image URLs must be https" }, 400);
-
-  const tier = normalizedTier(rawTier);
-  const isPack = tier === PACK_TIER;
-  const period = isPack ? "pack" : currentPeriod();
-  const allowance = await allowanceFor(env, rawTier);
-  const counter = await env.DB.prepare("SELECT cloud_tryons_used, pack_credits_remaining FROM usage_counters WHERE account_email = ? AND period_month = ?").bind(session.email, period).first();
-  const remaining = isPack ? Math.max(0, counter?.pack_credits_remaining ?? 0) : Math.max(0, allowance - (counter?.cloud_tryons_used ?? 0));
-  if (remaining <= 0) return json({ error: "rate_limited", detail: "over plan allowance" }, 429);
-
-  const run = await fashnRequest(env, "run", { model_image: person, garment_image: garment });
-  if (!run.ok) return json({ error: "fashn_error", detail: `FASHN refused the run: ${run.data?.error ?? run.status}` }, 502);
-  const jobId = run.data?.id ?? null;
-  if (!jobId) return json({ error: "fashn_error", detail: "FASHN answered without a job id" }, 502);
-
-  // Each successful submit is metered exactly once.
-  if (isPack) {
-    await env.DB.prepare("INSERT INTO usage_counters (account_email, period_month, cloud_tryons_used, pack_credits_remaining) VALUES (?, 'pack', 0, ?) ON CONFLICT(account_email, period_month) DO UPDATE SET pack_credits_remaining = pack_credits_remaining - 1").bind(session.email, remaining - 1).run();
-  } else {
-    await env.DB.prepare("INSERT INTO usage_counters (account_email, period_month, cloud_tryons_used, pack_credits_remaining) VALUES (?, ?, ?, 0) ON CONFLICT(account_email, period_month) DO UPDATE SET cloud_tryons_used = cloud_tryons_used + 1").bind(session.email, period, (counter?.cloud_tryons_used ?? 0) + 1).run();
-  }
-  return json({ job_id: jobId, status: typeof run.data?.status === "string" ? run.data.status : "queued", result_url: null, credits_remaining: remaining - 1 });
+  if (job.state==='failed') return json({status:'failed'},502);
+  if (!job.prediction) return waiting();
+  let poll;
+  try { poll = await fashnRequest(env,'status/'+job.prediction); }
+  catch { return waiting(); }
+  if (poll.status===429 || poll.status>=500) return waiting();
+  if (!poll.ok || ['failed','canceled','cancelled'].includes(poll.data?.status)) return failed();
+  if (poll.data?.status!=='completed') return waiting();
+  const image = poll.data.output?.[0];
+  if (!validPhoto(image)) return failed();
+  await query("UPDATE cloud_jobs SET state='completed'"+active).run();
+  job = await lookup();
+  if (job.state!=='completed') return failed();
+  return json({job_id:token,status:'completed',image,credits_remaining:(await remainingFor(env,email)).credits});
 }
 
 async function handleRemaining(request, env) {
   const session = await currentSession(env, request);
   if (!session) return json({ error: "unauthorized" }, 401);
   const credits = await remainingFor(env, session.email);
-  return json({ tier: credits.tier, credits_remaining: credits.credits, resets_on: credits.resetsOn });
+  return json({ available: !!env.FASHN_API_KEY?.trim(), tier: credits.tier, credits_remaining: credits.credits, resets_on: credits.resetsOn });
 }
 
 // ── payments ────────────────────────────────────────────────────────────
@@ -364,7 +380,7 @@ async function applyPaymentEvent(env, event) {
     if (!tier || !email) return;
     const billing = object.mode === "payment" ? "one-time" : String(tier).endsWith("-annual") ? "year" : "month";
     await env.DB.prepare(
-      "INSERT INTO orders (id, stripe_session_id, buyer_email, tier, billing_period, status, created_at) VALUES (?, ?, ?, ?, ?, 'paid', ?) ON CONFLICT(stripe_session_id) DO UPDATE SET status = 'paid'"
+      "INSERT INTO orders (id, stripe_session_id, buyer_email, tier, billing_period, status, created_at) VALUES (?, ?, ?, ?, ?, 'paid', ?) ON CONFLICT(stripe_session_id) DO NOTHING"
     ).bind(crypto.randomUUID(), object.id, email, tier, billing, Date.now()).run();
   } else if (event.type === "charge.refunded") {
     const sessionId = object.checkout_session?.id ?? null;
