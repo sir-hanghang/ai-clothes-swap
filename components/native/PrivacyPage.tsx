@@ -29,10 +29,14 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
         </Section>
         {content.sections.filter(s => !["processors", "retention"].includes(s.id)).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            {section.body?.split("\n\n").map((text) => <p key={text}>{inline(text)}</p>)}
+            {section.body?.split(/\n\n| (?=This site is an independent, unofficial reference)/).map(text => (
+              <p key={text} id={section.id === "rights-contact" && text.startsWith("This site is an independent") ? "non-affiliation" : undefined}>
+                {inline(text)}
+              </p>
+            ))}
             {([section, ...(section.id === "your-files"
               ? content.sections.filter(s => ["processors", "retention"].includes(s.id))
-              : [])]).map(group => (
+              : [])]).filter(group => group !== section || group.items?.length).map(group => (
               <div key={group.id}>
                 {group !== section && <h3 id={group.id}>{group.title}</h3>}
                 {group !== section && group.body && <p>{inline(group.body)}</p>}

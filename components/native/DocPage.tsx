@@ -34,7 +34,13 @@ export function DocPage({ route, content, config, updated }: NativeRouteProps & 
         </Section>
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            {section.body ? inline(section.body) : null}
+            {section.id === "refund" && section.body ? (
+              <ul>
+                {section.body.split(/ (?=A subscription|You can cancel|Refunds:|If a fault|Nothing here)/).map(term => (
+                  <li key={term}>{inline(term)}</li>
+                ))}
+              </ul>
+            ) : section.body ? inline(section.body) : null}
             {section.items?.length ? (
               <ul>
                 {section.items.map((item) => (

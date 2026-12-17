@@ -45,7 +45,11 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
           <Section key={section.id} id={section.id} title={section.title}>
             {section.aside || section.points ? (
               <Cards>
-                <div><p>{inline(section.body ?? "")}</p></div>
+                <div>
+                  {section.points ? (
+                    <ul>{section.body?.split(/(?<=\.) /).map(sentence => <li key={sentence}>{inline(sentence)}</li>)}</ul>
+                  ) : <p>{inline(section.body ?? "")}</p>}
+                </div>
                 {section.aside ? <aside><FactAside facts={section.aside} /></aside> : (
                   <figure>
                     <div className="ss-scroll">

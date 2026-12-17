@@ -91,22 +91,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="tryon-hero" title={content.h1} intro={intro} className="[&_h1]:text-display lg:[&_h1]:text-5 [&_h1]:text-balance">
+        <HeroTool id="tryon-hero" title={content.h1} intro={intro} className="[&_h1]:text-display [&_h1]:text-balance">
           <TryonTool t={t} />
         </HeroTool>
         {content.sections.map((section) => {
           if (section.id === "example" || section.id === "tool") return null;
-          if (section.id === "privacy") {
-            return (
-              <Section key={section.id}>
-                <Faq items={questions.map(item => ({
-                  key: item.id,
-                  question: <span id={item.id}>{item.title}</span>,
-                  answer: item.body,
-                }))} />
-              </Section>
-            );
-          }
           if (questions.includes(section)) return null;
           if (section.id === "comparison" && example && adjustment) {
             return (
@@ -147,6 +136,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </Section>
           );
         })}
+        <Section>
+          <Faq items={questions.map(item => ({
+            key: item.id,
+            question: <span id={item.id}>{item.title}</span>,
+            answer: item.body,
+          }))} />
+        </Section>
         <Closing id="try-it" title="Ready to try it on?" action={<a className="ss-primary" href="#tool">Add both photos</a>} />
       </main>
       <SiteFooter config={config} />
