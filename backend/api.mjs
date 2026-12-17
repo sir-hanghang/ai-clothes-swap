@@ -111,11 +111,12 @@ async function stripeRequest(key, path, body) {
 
 async function fashnRequest(env, path, body) {
   const response = await fetch(`https://api.fashn.ai/v1/${path}`, {
-    redirect: "error", signal: AbortSignal.timeout(30000),
+    redirect: "manual", signal: AbortSignal.timeout(30000),
     method: body ? "POST" : "GET",
     headers: { Authorization: `Bearer ${env.FASHN_API_KEY}`, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (response.status >= 300 && response.status < 400) throw new Error("Unexpected FASHN redirect");
   const data = await response.json().catch(() => ({}));
   return { ok: response.ok, status: response.status, data };
 }

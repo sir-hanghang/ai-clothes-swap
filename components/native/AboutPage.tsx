@@ -1,10 +1,8 @@
 // The about page: what the tool is, how it works, what it does not do, and
-// who runs it — the reading column the article role expects, ending at the
-// tool.
+// who runs it.
 
-import { Cards, Closing, inline, Section } from "@/components/Layout";
+import { Cards, inline, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 type AboutFact = { label: string; value: string };
@@ -33,14 +31,16 @@ function FactAside({ facts }: { facts: readonly AboutFact[] }) {
   );
 }
 
-export default function AboutPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function AboutPage({ content, config }: NativeRouteProps) {
+  const primary = content.ctas.find((cta) => cta.primary);
   const sections = (content.sections as unknown as AboutSection[]) ?? [];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText} />
+        <Section id="top" level={1} className="[&_h1]:text-display lg:[&_h1]:text-5" title={content.h1} lead={content.heroText}>
+          {primary && <p><a className="ss-primary" href={primary.href}>{primary.label}</a></p>}
+        </Section>
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.aside || section.points ? (
@@ -66,15 +66,6 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             ) : section.body ? <p>{inline(section.body)}</p> : null}
           </Section>
         ))}
-        <Closing
-          id="try-it"
-          title={t.docBackTitle}
-          action={
-            <a className="ss-secondary" href="/">
-              {t.asideAction}
-            </a>
-          }
-        />
       </main>
       <SiteFooter config={config} />
     </>
