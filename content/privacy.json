@@ -20,7 +20,7 @@
         },
         {
           "title": "Payment details",
-          "body": "source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract."
+          "body": "source: the visitor, at checkout; purpose: to take payment; processor: the hosted payment provider; legal basis: contract."
         },
         {
           "title": "Aggregate counts",

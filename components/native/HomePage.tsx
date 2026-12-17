@@ -1,4 +1,4 @@
-import { Closing, HeroTool, inline, Points, Section } from "@/components/Layout";
+import { Closing, Faq, HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { ReactNode } from "react";
@@ -61,6 +61,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   const adjustment = content.sections.find(section => section.id === "tool");
 
+  const questions = content.sections.filter(section =>
+    ["no-sign-up", "privacy", "about"].includes(section.id),
+  );
+
   const intro: ReactNode = (
     <>
       <p className="lead">{inline(content.heroText)}</p>
@@ -92,6 +96,18 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </HeroTool>
         {content.sections.map((section) => {
           if (section.id === "example" || section.id === "tool") return null;
+          if (section.id === "privacy") {
+            return (
+              <Section key={section.id}>
+                <Faq items={questions.map(item => ({
+                  key: item.id,
+                  question: <span id={item.id}>{item.title}</span>,
+                  answer: item.body,
+                }))} />
+              </Section>
+            );
+          }
+          if (questions.includes(section)) return null;
           if (section.id === "comparison" && example && adjustment) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={inline(example.body)}>
