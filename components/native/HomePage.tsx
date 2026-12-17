@@ -1,8 +1,3 @@
-// The home page: the fitting-room mirror first. One headline line, then the
-// tool itself, then the hero text as the intro under it with the page's two
-// calls to action, then the page's sections in the order the content carries
-// them — the worked example sits after the photo tips.
-
 import { Closing, HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -39,14 +34,13 @@ function OverlayDiagram() {
   );
 }
 
-function WorkedExample({ example }: { example: HomeSection }) {
+function WorkedExample({ example, adjustment }: { example: HomeSection; adjustment: HomeSection }) {
+  const [choose, save] = example.steps ?? [];
   return (
-    <div className="tryon-example">
-      <h3 id="example-title">{example.title}</h3>
-      {example.body ? <p>{inline(example.body)}</p> : null}
-      {example.steps?.length ? (
-        <Points ordered items={example.steps.map(step => ({ title: step.title, text: step.body }))} />
-      ) : null}
+    <div className="tryon-example" id="example">
+      <Points ordered items={[choose, adjustment, example, save].map(step => ({
+        title: step.title, text: step.body,
+      }))} />
       <figure className="tryon-example-figure">
         <img
           src="/images/example-swatch.png"
@@ -64,6 +58,8 @@ function WorkedExample({ example }: { example: HomeSection }) {
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const example = content.sections.find((section) => section.id === "example");
+
+  const adjustment = content.sections.find(section => section.id === "tool");
 
   const intro: ReactNode = (
     <>
@@ -95,35 +91,41 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <TryonTool t={t} />
         </HeroTool>
         {content.sections.map((section) => {
-          // The worked example is rendered after the photo tips below, in
-          // the order the content carries it.
-          if (section.id === "example") return null;
+          if (section.id === "example" || section.id === "tool") return null;
+          if (section.id === "comparison" && example && adjustment) {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={inline(example.body)}>
+                <div id="about-the-tool">
+                  <WorkedExample example={{ ...example, body: section.body }} adjustment={adjustment} />
+                </div>
+              </Section>
+            );
+          }
           if (section.id === "photo-tips") {
             return (
               <Section
                 key={section.id}
                 id={section.id}
                 title={section.title}
-                lead={section.body}
+                lead={<span className="block text-balance">{inline(section.body)}</span>}
               >
                 {section.items?.length ? (
                   <div className="ss-scroll"><table className="ss-table" aria-labelledby="photo-tips-title">
                     <tbody>
                       {section.items.map(item => (
                         <tr key={item.title}>
-                          <th scope="row">{inline(item.title)}</th>
+                          <th scope="row" className="text-balance">{inline(item.title)}</th>
                           <td>{inline(item.body)}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table></div>
                 ) : null}
-                {example ? <WorkedExample example={example} /> : null}
               </Section>
             );
           }
           return (
-            <Section key={section.id} id={section.id === "overlay-limits" ? "limits" : section.id === "tool" ? "about-the-tool" : section.id} title={section.title}>
+            <Section key={section.id} id={section.id === "overlay-limits" ? "limits" : section.id} title={section.title}>
               {section.id === "overlay-limits" ? <div className="ss-head"><p id="overlay-limits" className="ss-lead text-balance">{inline(section.body)}</p></div> : inline(section.body)}
               {section.id === "overlay-limits" ? <OverlayDiagram /> : null}
             </Section>

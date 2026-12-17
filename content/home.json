@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap – Swap Clothes on Your Photo",
   "description": "Free ai clothes swap, no sign up: pick a photo of yourself and a garment image, fit the garment with simple controls, and save a side-by-side comparison — all in your browser.",
   "h1": "AI Clothes Swap",
-  "heroText": "An ai clothes swapper with no login: add your photo and a garment image, adjust how the garment sits on your body, and save a free side-by-side comparison of you wearing it. Everything runs in your browser — nothing uploads.",
+  "heroText": "See how a new colour or print looks on you with a free AI clothes swap. No sign-up required.",
   "ctas": [
     {
       "label": "Swap clothes now",
@@ -19,17 +19,17 @@
     {
       "id": "no-sign-up",
       "title": "Try on a garment without signing in",
-      "body": "This free ai clothes swap works with no sign up and no account: open the page, add your pictures, and use it. Nothing is gated, nothing asks for your email, and the comparison you save is yours to keep on your device."
+      "body": "You don’t need an account or an email address to use the free overlay. You can keep the comparison on your device and share it with a friend for a second opinion."
     },
     {
       "id": "comparison",
       "title": "From two photos to one comparison",
-      "body": "Add a front-facing photo of yourself and a garment image. The tool overlays the garment image on your photo in the browser; you adjust the garment width, the vertical position and the blend opacity, and it saves one picture with your original beside the try-on, so you can judge the fit at a glance before you order."
+      "body": "Compare your original portrait with the overlay. Does the colour suit you? Does the pattern go with the rest of your outfit? If you widen the same printed top in the overlay, the print gets larger too. Only the image has changed. The actual size of the top stays the same."
     },
     {
       "id": "overlay-limits",
       "title": "What the overlay can and can’t show",
-      "body": "The free try-on is a fitted overlay, not a photorealistic render: the garment keeps its prints and colour and sits where you place it, but it does not reshape fabric, drape over folds or follow your pose. For that, paid plans add cloud try-ons finished in about 15 seconds — read the details on [the pricing page](/pricing/)."
+      "body": "The overlay preserves the garment’s colour and print, but it can’t show how the fabric will drape or how a size will fit. To choose a size, compare your body measurements with the product’s size chart. For a more realistic preview, paid plans add cloud try-ons finished in about 15 seconds — read the details on [the pricing page](/pricing/)."
     },
     {
       "id": "privacy",
@@ -38,8 +38,8 @@
     },
     {
       "id": "tool",
-      "title": "Try it with your photos",
-      "body": "On this page, you overlay the garment image on your person photo in the browser: adjust the garment width, the vertical position and the blend opacity, then save a side-by-side of the original and the try-on."
+      "title": "Adjust the overlay",
+      "body": "Open More options to adjust the garment width, vertical position and opacity. Centre the neckline below your chin and use opacity to control how much of your original outfit shows through. Then select Swap the clothes."
     },
     {
       "id": "photo-tips",
@@ -62,20 +62,16 @@
     },
     {
       "id": "example",
-      "title": "A swap, step by step",
-      "body": "Here is the whole job, start to saved file.",
+      "title": "Compare the colour and print",
+      "body": "The free tool layers the garment image over your portrait in your browser. In a few seconds you’ll see both versions at the same scale, so you can focus on what changes about your outfit.",
       "steps": [
         {
-          "title": "Add both photos",
-          "body": "Choose a front-facing photo of yourself and a flat lay of the shirt you are deciding on. Both stay on your device."
+          "title": "Choose two photos",
+          "body": "On this page, select a front-facing portrait of yourself and a photo of the garment you want to try. For a printed top, choose a flat lay that shows the whole design."
         },
         {
-          "title": "Fit and run the try-on",
-          "body": "Overlay the garment image on your person photo: set the garment width, the vertical position and the blend opacity, then run it. The try-on lands beside your original at the same scale in a few seconds."
-        },
-        {
-          "title": "Save it",
-          "body": "Download the side-by-side picture and send it to a friend for a second opinion before you order. Want the next outfit? Keep your photo and swap in another garment image."
+          "title": "Save the comparison",
+          "body": "Download one image with your original portrait and the overlay side by side. To compare another look, keep your portrait and change the garment photo."
         }
       ]
     },

@@ -28,7 +28,7 @@ export function SiteHeader({ config, currentPath, lang }: ChromeProps) {
   const t = uiStringsFor(lang ?? config.language);
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "";
-  const links = (config.nav ?? []).map((item) => {
+  const links = (config.nav ?? []).filter(item => item.href !== "/" || item.label !== config.brandName).map((item) => {
     const current = path === item.href || (item.href !== "/" && path.startsWith(item.href));
     return (
       <a key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
