@@ -5,7 +5,7 @@
   "heroText": "Start with a front-facing photo of yourself and a clear image of one top. Use the free browser overlay to compare the colour or print with what you’re wearing, not to choose a size.",
   "ctas": [
     {
-      "label": "Try a free swap",
+      "label": "Choose photos for a free overlay",
       "href": "/",
       "primary": true
     }
@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "You give the tool a photo of yourself and a garment image, and the try-on is composed entirely in your browser on your own device: you overlay the garment image on your person photo and fit it with the garment width, the vertical position and the blend opacity. Your photos are never uploaded for a free result, and the output is a side-by-side picture you save locally. Because the fitting runs in the page itself, it works the same on a laptop and a phone. Paid plans instead run a photorealistic try-on in the cloud, which is what their results add.",
+      "body": "For a free overlay, use garment width to line up the shoulders and vertical position to move the neckline up or down. Lower the blend opacity to see your outline through the garment, then raise it to see the print more clearly. The result shows both views side by side: your original photo on the left and the overlay on the right. Paid plans use cloud processing to create a photorealistic try-on instead of layering one image over the other.",
       "aside": [
         {
           "label": "Uploaded for a free result",
