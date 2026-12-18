@@ -17,6 +17,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type DragEvent, type ReactNode } from "react";
 import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { useCloudTryon } from "./useCloudTryon";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "selected" | "working" | "result" | "error";
@@ -168,6 +169,8 @@ export default function TryonTool({ t }: { t: UiStrings }) {
   const runTokenRef = useRef(0);
   const drawnKeyRef = useRef("");
 
+  const cloud = useCloudTryon();
+  const { balance } = cloud;
   const working = phase === "working";
   const ready = Boolean(personFileRef.current && garmentFileRef.current);
   const stageText = [t.stageModel, t.stageRead, t.stageFit, t.stageCompose][stage] ?? t.stageModel;
@@ -175,6 +178,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
   const frameState = phase === "selected" ? "idle" : phase;
 
   const revokeResult = () => {
+    cloud.clear();
     setResult((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
       return null;
@@ -197,7 +201,8 @@ export default function TryonTool({ t }: { t: UiStrings }) {
         bytes: blob.size,
         dataUrl: canvas.toDataURL("image/png"),
       };
-      setResult((prev) => {
+      cloud.clear();
+    setResult((prev) => {
         if (prev) URL.revokeObjectURL(prev.url);
         return { url, meta };
       });
@@ -268,7 +273,8 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     };
 
   const start = async () => {
-    if (working) return;
+    if (working || cloud.stage) return;
+    cloud.clear();
     if (!personFileRef.current) {
       personInputRef.current?.focus();
       return;
@@ -501,6 +507,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
             <PrimaryAction
               className="primary"
               hint={hint ?? undefined}
+              disabled={!!cloud.stage}
               aria-disabled={!ready && !working ? true : undefined}
               aria-busy={working || undefined}
               data-tool-action="start"
@@ -509,11 +516,33 @@ export default function TryonTool({ t }: { t: UiStrings }) {
               {working ? t.startWorking : ready ? t.startReady : t.startNotReady}
             </PrimaryAction>
           </div>
+          {(balance || cloud.issue) && <div className="tryon-note">
+            {balance && <strong>{t.cloudBalance.replace('{tier}', balance.tier).replace('{count}', String(balance.credits_remaining))} </strong>}
+            <button type="button" disabled={!!cloud.stage} onClick={() => void cloud.refresh()}>{t.cloudRefresh}</button>
+            {cloud.issue && <p role="alert">{t[cloud.issue]}</p>}
+            {balance && (!balance.available || (!cloud.pending && balance.credits_remaining < 1) ?
+              !cloud.issue && <p>{balance.available ? t.cloudEmpty : t.cloudUnavailable}</p> : <>
+              <p>{t.cloudConsent}</p>
+              <button className="ss-secondary" type="button" aria-busy={!!cloud.stage}
+                disabled={working || !!cloud.stage || (!cloud.pending && (!ready || !!errorSlot))}
+                onClick={() => void cloud.run(personFileRef.current, garmentFileRef.current)}>
+                {cloud.stage ? t[cloud.stage] : cloud.pending ? t.cloudResume : t.cloudRun}
+              </button>
+            </>)}
+          </div>}
         </div>
         <div className="ss-mirror-panel tryon-panel tryon-result-panel">
           <h2 className="tryon-panel-title">{t.resultTitle}</h2>
           {working ? progressNode : null}
-          {phase === "result" && result ? (
+          {cloud.stage ? <div role="status">
+            <p>{t[cloud.stage]}</p><progress aria-label={t[cloud.stage]} />
+          </div> : cloud.image ? (
+            <div className="tryon-screen tryon-result" data-tool-output>
+              <img className="tryon-result-img" src={cloud.image} alt={t.resultAlt} />
+              <p role="status">{t.cloudDone}</p>
+              <a className="ss-secondary" href={cloud.image} download={cloud.image.startsWith('data:image/png') ? 'tryon.png' : 'tryon.jpg'} data-tool-action="download">{t.cloudDownload}</a>
+            </div>
+          ) : phase === "result" && result ? (
             <div className="tryon-screen tryon-result" data-tool-output>
               <img
                 className="tryon-result-img"
