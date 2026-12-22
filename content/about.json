@@ -57,12 +57,20 @@
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "AI Clothes Swap is an independent site run by its owner. If a preview looks wrong, use the [contact form](/contact/) to describe what you saw and what you expected. For example: “The neckline lined up, but the print covered my arms.” You don’t need to send photos. See [how photos are handled](/privacy/) or [compare plans](/pricing/)."
+      "body": "AI Clothes Swap is an independent site run by its owner. If a preview looks wrong, use the [contact form](/contact/) to describe what you saw and what you expected. For example: “The print covered my crossed arms.” To retry, take a new photo with your arms at your sides. You don’t need to send photos. See [how photos are handled](/privacy/) or [compare plans](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://site.example/about/",
+        "url": "https://site.example/about/",
+        "name": "About AI Clothes Swap",
+        "isPartOf": { "@id": "https://site.example/#website" },
+        "relatedLink": "https://site.example/contact/"
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
