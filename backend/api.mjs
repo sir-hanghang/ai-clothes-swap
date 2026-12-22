@@ -334,6 +334,8 @@ async function handleCheckout(request, env, url) {
   if (!key) return json({ error: "payment_not_connected", detail: "no payment key is connected for this environment" }, 503);
   const plan = url.searchParams.get("plan") ?? "";
   if (!CHECKOUT_PLANS.has(plan)) return json({ error: "invalid_plan", detail: "plan must be one of plus, plus-annual, pro, pro-annual, pack-20" }, 400);
+  const interval = plan === PACK_TIER ? "none" : plan.endsWith("-annual") ? "year" : "month";
+  if ([...url.searchParams.getAll("interval"), ...url.searchParams.getAll("period")].some(value => value !== interval)) return json({ error: "invalid_interval" }, 400);
   const priceId = env[`PAYMENT_PRICE_${plan.toUpperCase().replace(/-/g, "_")}`];
   if (!priceId) return json({ error: "payment_not_connected", detail: `no price is configured for ${plan}; sales are paused` }, 503);
   const origin = url.origin;

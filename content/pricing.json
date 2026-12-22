@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap Pricing – Plans from $9/mo",
   "description": "AI Clothes Swap pricing: the free try-on runs in your browser, Plus is $9/mo for 40 cloud try-ons, Pro $19/mo for 100, or a $6 pack of 20 that never expires.",
   "h1": "Simple pricing",
-  "heroText": "Every plan starts from the same free tool: swap clothes in your browser without signing in and save the comparison. The plans add cloud try-ons — photorealistic renders that come back in about 15 seconds. Pick a plan below, or keep using the free tool as long as you like.",
+  "heroText": "Try a clothing overlay in your browser for free, without signing in. Save the side-by-side comparison or choose a paid plan to process your photos in the cloud.",
   "ctas": [
     {
       "label": "Swap clothes free",
@@ -19,30 +19,30 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick a monthly plan, its yearly version, or a one-time pack — whichever matches how often you shop. Checkout is live and secure: you pay through Stripe and can manage or cancel your plan on this page at any time. The free tool needs no plan or account.",
+      "body": "Choose a one-time pack or a monthly or yearly subscription. Both subscription options refresh your cloud allowance each month.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "Try on in your browser, no sign-up needed. Full side-by-side download, a few seconds a try-on, on a laptop or a phone."
+          "body": "Browser overlay, no account needed. Download the side-by-side comparison."
         },
         {
           "title": "Plus — $9/mo · $7.50/mo billed $90 yearly",
-          "body": "Skip the wait on your own laptop — your photos go to the cloud and a finished, photorealistic try-on comes back in about 15 seconds. 40 cloud try-ons a month with full-quality download — roughly one for every piece in a season's wardrobe haul."
+          "body": "For regular outfit changes. 40 cloud try-ons a month with comparison and download."
         },
         {
           "title": "Pro — $19/mo · $200/yr",
-          "body": "Skip the queue at the busy times — your try-ons get the priority cloud lane, and hi-res export gives you prints that stay crisp. 100 cloud try-ons a month — three a day every day of the month, with change to spare."
+          "body": "For larger wardrobes. 100 cloud try-ons a month with comparison and download."
         },
         {
           "title": "20 Cloud Try-ons — $6 once",
-          "body": "Buy once and stop counting — the try-ons never expire, so what you do not use waits for next season's shopping. No subscription, nothing renews."
+          "body": "Buy once and use your credits whenever you like. No subscription or renewal."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row each, so you can compare at a glance.",
+      "body": "Compare processing, cloud allowances and billing.",
       "table": {
         "caption": "Plan differences",
         "columns": [
@@ -65,14 +65,14 @@
           },
           {
             "cells": [
-              "Speed",
-              "Seconds, in your browser",
-              "About 15 seconds",
-              "About 15 seconds, priority queue",
-              "About 15 seconds"
+              "Processing",
+              "Browser overlay",
+              "Cloud",
+              "Cloud",
+              "Cloud"
             ],
             "status": "working",
-            "recordKey": "speed-row"
+            "recordKey": "processing-row"
           },
           {
             "cells": [
@@ -87,14 +87,14 @@
           },
           {
             "cells": [
-              "Hi-res export (1080px+)",
-              "No",
-              "No",
-              "Yes",
-              "No"
+              "Yearly price",
+              "—",
+              "$90/yr",
+              "$200/yr",
+              "—"
             ],
             "status": "working",
-            "recordKey": "hires-row"
+            "recordKey": "annual-row"
           },
           {
             "cells": [
@@ -127,15 +127,15 @@
     },
     {
       "question": "Do the try-ons in a pack expire?",
-      "answer": "No. A pack is 20 cloud try-ons, never expire — 30¢ a try-on, no subscription; they stay in your account until you use them. If you find yourself buying a pack every month, a Plus subscription is cheaper."
+      "answer": "No. The 20 cloud try-ons stay in your account until you use them. One pack a month costs $6, less than Plus at $9 a month. For 40 try-ons in one month, two packs cost $12 versus $9 for monthly Plus."
     },
     {
       "question": "What happens if I run out of cloud try-ons?",
-      "answer": "Your cloud results are finished as usual until the allowance is used, then the tool tells you plainly and points you to a bigger plan — or you can keep going free in your browser, which takes a few seconds per result."
+      "answer": "Keep using the free overlay in your browser, buy a pack or wait for your next monthly allowance if you have a subscription."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "On Pricing, choose “Manage or cancel your plan” below the plans and sign in with the email you used at checkout. Refunds and cancellations follow the refund policy, linked in the footer. If a cloud result failed or looks wrong, write through the contact form with the photos you used and what you expected, and it gets looked at."
+      "answer": "Use the Contact form to request a refund under the refund policy. Include your payment email, plan or pack, charge date and a short description of what went wrong. Cancelling a subscription stops renewal but does not request a refund."
     }
   ],
   "schema": {
