@@ -33,8 +33,8 @@
     },
     {
       "id": "how-we-test",
-      "title": "How we test it",
-      "body": "Every claim above is checked against the tool as it ships, with real inputs of both kinds visitors bring: a model photo with a flat-lay garment image, and an ordinary phone photo of someone wearing a printed top. Each check runs the full flow from choosing the photos to saving the result — no shortcut through a demo — and the same run is repeated in a desktop browser and on a mid-range Android phone.",
+      "title": "How we test the free browser overlay",
+      "body": "We test the free overlay in a desktop browser and on a mid-range Android phone. We use a model photo with a flat-lay garment image, then try an ordinary phone photo of someone wearing a printed top. Each test starts with choosing photos and ends with saving the side-by-side comparison.",
       "points": [
         {
           "title": "Both inputs preview first",
@@ -50,7 +50,7 @@
         },
         {
           "title": "Desktop and phone",
-          "text": "the same flow completes on both, with no upload step."
+          "text": "the free overlay runs without uploading either photo on both devices. This check does not cover paid cloud try-ons."
         }
       ]
     },

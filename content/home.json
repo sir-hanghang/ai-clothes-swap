@@ -48,7 +48,7 @@
       "items": [
         {
           "title": "Your photo",
-          "body": "Stand facing the camera in even light, arms slightly away from your body. A plain pose gives the try-on the cleanest read of your shape."
+          "body": "If your arms are crossed over your chest, the overlay can put the shirt’s print on top of your arms. Choose a photo where your arms are at your sides and the front of your shirt is visible."
         },
         {
           "title": "The garment image",
@@ -63,7 +63,7 @@
     {
       "id": "example",
       "title": "Compare the colour and print",
-      "body": "The free tool layers the garment image over your portrait in your browser. In a few seconds you’ll see both versions at the same scale, so you can focus on what changes about your outfit.",
+      "body": "The free tool layers the garment image over your portrait in your browser. Both views use the same scale so you can compare the original and the overlay side by side.",
       "steps": [
         {
           "title": "Choose two photos",
