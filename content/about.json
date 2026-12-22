@@ -14,14 +14,14 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "For a free overlay, use garment width to line up the shoulders and vertical position to move the neckline up or down. Lower the blend opacity to see your outline through the garment, then raise it to see the print more clearly. The result shows both views side by side: your original photo on the left and the overlay on the right. Paid plans use cloud processing to create a photorealistic try-on instead of layering one image over the other.",
+      "body": "For a free overlay, use garment width to line up the shoulders and vertical position to move the neckline up or down. Lower the blend opacity to see your outline through the garment, then raise it to see the print more clearly. The result shows both views side by side: your original photo on the left and the overlay on the right. Paid plans use [cloud processing](/privacy/) to create a photorealistic try-on instead of layering one image over the other.",
       "aside": [
         {
           "label": "Uploaded for a free result",
           "value": "Nothing"
         },
         {
-          "label": "Where the result is saved",
+          "label": "Where the free overlay result is saved",
           "value": "On your device"
         }
       ]
@@ -62,32 +62,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "AboutPage",
-        "@id": "https://site.example/about/",
-        "url": "https://site.example/about/",
-        "name": "About AI Clothes Swap",
-        "isPartOf": { "@id": "https://site.example/#website" },
-        "relatedLink": "https://site.example/contact/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://site.example/about/"
-          }
-        ]
-      }
-    ]
+    "@type": "AboutPage",
+    "name": "About AI Clothes Swap",
+    "relatedLink": "/contact/"
   }
 }

@@ -43,14 +43,14 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
         </Section>
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            {section.aside || section.points ? (
+            {section.aside ? (
               <Cards>
-                <div>
-                  {section.points ? (
-                    <ul className="ss-stack">{section.body?.split(/(?<=\.) /).map(sentence => <li key={sentence}>{inline(sentence)}</li>)}</ul>
-                  ) : <p>{inline(section.body ?? "")}</p>}
-                </div>
-                {section.aside ? <aside><FactAside facts={section.aside} /></aside> : (
+                <p>{inline(section.body ?? "")}</p>
+                <aside><FactAside facts={section.aside} /></aside>
+              </Cards>
+            ) : section.points ? (
+              <div className="ss-stack">
+                <p>{inline(section.body ?? "")}</p>
                   <figure>
                     <div className="ss-scroll">
                       <table aria-labelledby={`${section.id}-title`}>
@@ -65,8 +65,7 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
                       </table>
                     </div>
                   </figure>
-                )}
-              </Cards>
+              </div>
             ) : section.body ? <p>{inline(section.body)}</p> : null}
           </Section>
         ))}

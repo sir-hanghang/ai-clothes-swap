@@ -183,6 +183,12 @@ function completeJsonLd(
     if (!node.url) node.url = ctx.homeUrl;
   }
   if (ctx.pageType) retype(["Article", "NewsArticle", "BlogPosting"], ctx.pageType);
+  if (types.includes("AboutPage") && ctx.url === new URL("/about/", ctx.homeUrl).href) {
+    node["@id"] = ctx.url;
+    node.url = ctx.url;
+    node.isPartOf = { "@id": `${ctx.homeUrl}#website` };
+    if (typeof node.relatedLink === "string") node.relatedLink = new URL(node.relatedLink, ctx.homeUrl).href;
+  }
   if (types.includes("BreadcrumbList") && Array.isArray(node.itemListElement)) {
     node.itemListElement = node.itemListElement.map((element, index) => {
       if (!element || typeof element !== "object") return element;
