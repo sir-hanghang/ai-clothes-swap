@@ -77,7 +77,7 @@
       "path": "/about/",
       "contentKey": "about",
       "title": "About AI Clothes Swap",
-      "description": "Who runs AI Clothes Swap, how a try-on result is made on your device, how we test it, and what the tool deliberately does not do.",
+      "description": "Learn who runs AI Clothes Swap, how free in-browser overlays differ from paid cloud try-ons, and how we test the free overlay.",
       "index": true,
       "canonical": "/about/",
       "navLabel": "About",

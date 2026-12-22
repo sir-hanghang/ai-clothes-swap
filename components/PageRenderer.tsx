@@ -147,7 +147,7 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
 
 function completeJsonLd(
   value: unknown,
-  ctx: { title: string; h1: string; url: string; date: string | null; author: string | null; homeUrl: string; pageType: "AboutPage" | "ContactPage" | "WebPage" | null },
+  ctx: { title: string; h1: string; description: string; url: string; date: string | null; author: string | null; homeUrl: string; pageType: "AboutPage" | "ContactPage" | "WebPage" | null },
 ): unknown {
   if (Array.isArray(value)) {
     // A HowTo beside the page's own Article describes the same page twice;
@@ -187,6 +187,8 @@ function completeJsonLd(
     node["@id"] = ctx.url;
     node.url = ctx.url;
     node.isPartOf = { "@id": `${ctx.homeUrl}#website` };
+    node.publisher = { "@id": `${ctx.homeUrl}#organization` };
+    node.description = ctx.description;
     if (typeof node.relatedLink === "string") node.relatedLink = new URL(node.relatedLink, ctx.homeUrl).href;
   }
   if (types.includes("BreadcrumbList") && Array.isArray(node.itemListElement)) {
@@ -347,6 +349,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
   const lastChecked = latestCheckedAt(content);
   const jsonLdCtx = {
+    description: pageDescription,
     title: pageTitle,
     h1: content.h1,
     url: canonical,
