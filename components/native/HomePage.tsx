@@ -51,6 +51,12 @@ function WorkedExample({ example, adjustment }: { example: HomeSection; adjustme
         />
         <figcaption>The comparison the tool makes: your photo on one side, the try-on on the other</figcaption>
       </figure>
+      <h3>Compare two colours of the same top</h3>
+      <p>Choose navy and red versions photographed from the same angle in the same light. Add your portrait and the navy top, then select <strong>Swap the clothes</strong>. Use <strong>Download PNG</strong> to save the original and navy overlay side by side.</p>
+      <h3>Keep the portrait and match the neckline</h3>
+      <p>Select <strong>Swap another garment</strong> to keep your portrait and replace the navy top with the red one. Open <strong>More options</strong>. Adjust <strong>Garment width</strong> to match the shoulders and <strong>Vertical position</strong> to line up the neckline with the navy preview.</p>
+      <h3>Save each comparison and check the colours</h3>
+      <p>Keep <strong>Blend opacity</strong> the same so the shirt underneath doesn’t show through more in one version. Select <strong>Swap the clothes</strong>, then <strong>Download PNG</strong> to save the second pair. Open both files side by side to compare navy and red against your face.</p>
     </div>
   );
 }
@@ -92,6 +98,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tryon-hero" title={content.h1} intro={intro} className="[&_h1]:text-display [&_h1]:text-balance">
+          <p className="text-center">Add a portrait and a garment photo to preview the outfit.</p>
           <TryonTool t={t} />
         </HeroTool>
         {content.sections.map((section) => {
