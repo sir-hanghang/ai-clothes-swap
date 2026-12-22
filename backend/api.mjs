@@ -473,8 +473,10 @@ async function handlePayPlan(request, env) {
   };
   return json({
     tier,
+    plan: tier,
+    paid: tier !== "free",
     limits,
-    credits_remaining: mine?.credits ?? 0,
+    ...(mine ? { credits_remaining: mine.credits } : {}),
     metered_units_per_month: limits.metered_units_per_month,
     plans,
   });

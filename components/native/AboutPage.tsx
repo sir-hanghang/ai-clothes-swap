@@ -47,7 +47,7 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
               <Cards>
                 <div>
                   {section.points ? (
-                    <ul>{section.body?.split(/(?<=\.) /).map(sentence => <li key={sentence}>{inline(sentence)}</li>)}</ul>
+                    <ul className="ss-stack">{section.body?.split(/(?<=\.) /).map(sentence => <li key={sentence}>{inline(sentence)}</li>)}</ul>
                   ) : <p>{inline(section.body ?? "")}</p>}
                 </div>
                 {section.aside ? <aside><FactAside facts={section.aside} /></aside> : (
