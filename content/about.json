@@ -5,7 +5,7 @@
   "heroText": "Start with a front-facing photo of yourself and a clear image of one top. Use the free browser overlay to compare the colour or print with what you’re wearing, not to choose a size.",
   "ctas": [
     {
-      "label": "Choose photos for a free overlay",
+      "label": "choose photos to compare a top’s colour or print",
       "href": "/",
       "primary": true
     }
