@@ -16,6 +16,7 @@
 // gradient orb replaced with the tool's own flat icon tile.
 
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type DragEvent, type ReactNode } from "react";
+import { overlayArt } from "./overlayArt";
 import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { useCloudTryon } from "./useCloudTryon";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -75,14 +76,20 @@ async function decodeImage(file: File): Promise<ImageBitmap> {
 }
 
 function drawComposite(
-  person: ImageBitmap,
-  garment: ImageBitmap,
+  person: ImageBitmap | HTMLImageElement,
+  garment: ImageBitmap | HTMLImageElement,
   fitW: number,
   fitY: number,
   fitO: number,
   labelOriginal: string,
   labelResult: string,
 ): HTMLCanvasElement {
+  // HTMLImageElement (the example art) reports naturalWidth; a decoded
+  // bitmap reports width. Both are read the same way here.
+  const personW = "naturalWidth" in person ? person.naturalWidth : person.width;
+  const personH = "naturalHeight" in person ? person.naturalHeight : person.height;
+  const garmentW = "naturalWidth" in garment ? garment.naturalWidth : garment.width;
+  const garmentH = "naturalHeight" in garment ? garment.naturalHeight : garment.height;
   const canvas = document.createElement("canvas");
   canvas.width = CANVAS_W;
   canvas.height = CANVAS_H;
@@ -96,9 +103,9 @@ function drawComposite(
   const boxY = LABEL_H;
   const boxH = CANVAS_H - LABEL_H - PAD;
   const boxW = PANEL_W - PAD * 2;
-  const scale = Math.min(boxW / person.width, boxH / person.height);
-  const dw = Math.max(1, Math.round(person.width * scale));
-  const dh = Math.max(1, Math.round(person.height * scale));
+  const scale = Math.min(boxW / personW, boxH / personH);
+  const dw = Math.max(1, Math.round(personW * scale));
+  const dh = Math.max(1, Math.round(personH * scale));
   const dx = PAD + Math.round((boxW - dw) / 2);
   const dy = boxY + Math.round((boxH - dh) / 2);
 
@@ -115,7 +122,7 @@ function drawComposite(
   ctx.clip();
   ctx.drawImage(person, rx + dx, dy, dw, dh);
   const gw = Math.max(1, dw * (fitW / 100));
-  const gh = Math.max(1, gw * (garment.height / garment.width));
+  const gh = Math.max(1, gw * (garmentH / garmentW));
   const gx = rx + dx + (dw - gw) / 2;
   const gy = dy + dh * (fitY / 100);
   ctx.globalAlpha = Math.min(1, Math.max(0.05, fitO / 100));
@@ -177,7 +184,12 @@ export default function TryonTool({ t }: { t: UiStrings }) {
   const hint = !personFileRef.current ? t.hintPersonMissing : !garmentFileRef.current ? t.hintGarmentMissing : null;
   const frameState = phase === "selected" ? "idle" : phase;
 
+  const [exportError, setExportError] = useState(false);
+  const [encoding, setEncoding] = useState(false);
   const revokeResult = () => {
+    ++runTokenRef.current;
+    setEncoding(false);
+    setExportError(false);
     cloud.clear();
     setResult((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
@@ -185,13 +197,15 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     });
   };
 
-  const publishResult = (canvas: HTMLCanvasElement) => {
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        setPhase("error");
-        return;
-      }
-      const url = URL.createObjectURL(blob);
+  const publishResult = async (person: ImageBitmap, garment: ImageBitmap) => {
+    const token = ++runTokenRef.current;
+    setEncoding(true);
+    setExportError(false);
+    try {
+      const canvas = drawComposite(person, garment, fitW, fitY, fitO, t.labelOriginal, t.labelResult);
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (token !== runTokenRef.current) return;
+      if (!blob) throw new Error('PNG export failed');
       const meta: ResultMeta = {
         status: "success",
         output: "image/png",
@@ -201,13 +215,21 @@ export default function TryonTool({ t }: { t: UiStrings }) {
         bytes: blob.size,
         dataUrl: canvas.toDataURL("image/png"),
       };
+      const url = URL.createObjectURL(blob);
+      drawnKeyRef.current = fitKey(fitW, fitY, fitO);
       cloud.clear();
-    setResult((prev) => {
+      setResult((prev) => {
         if (prev) URL.revokeObjectURL(prev.url);
         return { url, meta };
       });
       setPhase("result");
-    }, "image/png");
+    } catch {
+      if (token !== runTokenRef.current) return;
+      setExportError(true);
+      if (!result) setPhase('selected');
+    } finally {
+      if (token === runTokenRef.current) setEncoding(false);
+    }
   };
 
   const acceptFile = async (slot: Slot, file: File) => {
@@ -315,30 +337,26 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     if (runTokenRef.current !== token) return;
     setStage(3);
     setProgress(STAGE_PROGRESS[3]);
-    let canvas: HTMLCanvasElement;
-    try {
-      canvas = drawComposite(personBmpRef.current!, garmentBmpRef.current!, fitW, fitY, fitO, t.labelOriginal, t.labelResult);
-    } catch {
-      setPhase("error");
-      return;
-    }
     await wait(STAGE_WAIT[3]);
     if (runTokenRef.current !== token) return;
     setProgress(100);
-    drawnKeyRef.current = fitKey(fitW, fitY, fitO);
-    publishResult(canvas);
+    await publishResult(personBmpRef.current!, garmentBmpRef.current!);
   };
 
   // A fine-tune change re-renders the finished picture in place.
   useEffect(() => {
     if (phase !== "result") return;
     const key = fitKey(fitW, fitY, fitO);
-    if (drawnKeyRef.current === key) return;
+    if (drawnKeyRef.current === key) {
+      ++runTokenRef.current;
+      setEncoding(false);
+      setExportError(false);
+      return;
+    }
     const personBmp = personBmpRef.current;
     const garmentBmp = garmentBmpRef.current;
     if (!personBmp || !garmentBmp) return;
-    drawnKeyRef.current = key;
-    publishResult(drawComposite(personBmp, garmentBmp, fitW, fitY, fitO, t.labelOriginal, t.labelResult));
+    void publishResult(personBmp, garmentBmp);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitW, fitY, fitO, phase]);
 
@@ -432,30 +450,8 @@ export default function TryonTool({ t }: { t: UiStrings }) {
     </div>
   );
 
-  return (
-    <ToolFrame
-      id="tool"
-      label={t.toolLabel}
-      state={frameState}
-      error={errorSlot ? "unsupported_format" : undefined}
-      className="tryon-frame"
-    >
-      <div
-        className="ss-mirror"
-        data-capability="tryon"
-        data-operation="tool-spec"
-        data-state={phase}
-        data-success={phase === "result" ? "true" : undefined}
-        data-error={errorSlot ? "unsupported_format" : undefined}
-      >
-        <div className="ss-mirror-panel tryon-panel">
-          {slotNode("person", t.personTitle, t.personHint, person, personInputRef, personIcon, "tryon-person")}
-          {slotNode("garment", t.garmentTitle, t.garmentHint, garment, garmentInputRef, garmentIcon, "tryon-garment")}
-          {errorSlot ? (
-            <p className="tryon-error" role="alert">
-              {t.errorCorrupt}
-            </p>
-          ) : null}
+  const [example, setExample] = useState<ExampleArt | null>(null);
+  const fitControls = (
           <details className="ss-tool-more">
             <summary>{t.moreOptions}</summary>
             <div className="tryon-fields">
@@ -503,6 +499,34 @@ export default function TryonTool({ t }: { t: UiStrings }) {
               </Field>
             </div>
           </details>
+  );
+  return (
+    <ToolFrame
+      id="tool"
+      label={t.toolLabel}
+      state={frameState}
+      error={errorSlot ? "unsupported_format" : undefined}
+      className="tryon-frame"
+    >
+      <div
+        className="ss-mirror"
+        data-capability="tryon"
+        data-operation="tool-spec"
+        data-state={phase}
+        data-success={phase === "result" ? "true" : undefined}
+        data-error={errorSlot ? "unsupported_format" : undefined}
+      >
+        {example && <ExampleEditor art={example} restore={() => setExample(null)} />}
+        <div className="ss-mirror-panel tryon-panel" style={example ? {display:'none'} : undefined}>
+          {slotNode("person", t.personTitle, t.personHint, person, personInputRef, personIcon, "tryon-person")}
+          {slotNode("garment", t.garmentTitle, t.garmentHint, garment, garmentInputRef, garmentIcon, "tryon-garment")}
+          {errorSlot ? (
+            <p className="tryon-error" role="alert">
+              {t.errorCorrupt}
+            </p>
+          ) : null}
+          {fitControls}
+          {exportError && <div role="alert">Could not export PNG. Your edits are still here. <button type="button" className="ss-secondary" onClick={() => { const p = personBmpRef.current; const g = garmentBmpRef.current; if (p && g) void publishResult(p, g); }}>Retry export</button></div>}
           <div className="capability-actions">
             <PrimaryAction
               className="primary"
@@ -531,7 +555,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
             </>)}
           </div>}
         </div>
-        <div className="ss-mirror-panel tryon-panel tryon-result-panel">
+        <div className="ss-mirror-panel tryon-panel tryon-result-panel" style={example ? { display: "none" } : undefined}>
           <h2 className="tryon-panel-title">{t.resultTitle}</h2>
           {working ? progressNode : null}
           {cloud.stage ? <div role="status">
@@ -558,7 +582,7 @@ export default function TryonTool({ t }: { t: UiStrings }) {
               <div className="tryon-result-actions">
                 <a
                   className="ss-secondary"
-                  href={result.url}
+                  href={encoding ? undefined : result.url}
                   download={DOWNLOAD_NAME}
                   data-tool-action="download"
                   onClick={() => setNote(t.downloadedNote)}
@@ -576,10 +600,91 @@ export default function TryonTool({ t }: { t: UiStrings }) {
           ) : (
             <div className="tryon-screen">
               <p className="tryon-empty-hint">{t.emptyHint}</p>
+              {!example && <OverlayPreview onTry={setExample} />}
             </div>
           )}
         </div>
       </div>
     </ToolFrame>
   );
+}
+
+
+type ExampleArt = Awaited<ReturnType<typeof overlayArt>>;
+
+function OverlayPreview({ onTry }: { onTry: (art: ExampleArt) => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [art, setArt] = useState<ExampleArt | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let current = true;
+    overlayArt().then(pair => {
+      if (!current) return;
+      const composite = drawComposite(pair[0], pair[1], 60, 28, 100, "Before", "After");
+      const ctx = canvas.current?.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+      ctx.drawImage(composite, 0, 240, CANVAS_W, 390, 0, 0, CANVAS_W, 390);
+      setArt(pair);
+    }).catch(() => { if (current) setFailed(true); });
+    return () => { current = false; };
+  }, [attempt]);
+  return <>
+    <strong>Free overlay example</strong>
+    <canvas ref={canvas} width={576} height={390} style={{ maxWidth: "100%", height: "auto", width: 220 }}
+      role="img" aria-label="Before: illustrated adult in a red top. After: striped shirt layered over it." />
+    {failed ? <button className="ss-secondary" type="button" onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>Example unavailable. Retry</button> :
+      <button className="ss-secondary" type="button" disabled={!art} onClick={() => art && onTry(art)}>Try this example</button>}
+  </>;
+}
+
+function ExampleEditor({art, restore}: {art: ExampleArt; restore: () => void}) {
+  const [fitW,setFitW] = useState(60);
+  const [fitY,setFitY] = useState(28);
+  const [fitO,setFitO] = useState(100);
+  const [url,setUrl] = useState('');
+  const [busy,setBusy] = useState(true);
+  const [failed,setFailed] = useState(false);
+  const [retry,setRetry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setBusy(true);
+    setFailed(false);
+    async function render() {
+      try {
+        const canvas = drawComposite(art[0],art[1],fitW,fitY,fitO,'Before','Free overlay');
+        const blob = await new Promise<Blob|null>(resolve => canvas.toBlob(resolve,'image/png'));
+        if (!blob) throw new Error('PNG export failed');
+        if (active) setUrl(URL.createObjectURL(blob));
+      } catch { if (active) setFailed(true); }
+      finally { if (active) setBusy(false); }
+    }
+    void render();
+    return () => { active = false; };
+  },[art,fitW,fitY,fitO,retry]);
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); },[url]);
+  // The example editor owns both mirror columns while it is open. The real
+  // columns stay mounted but hidden, so the visitor's files, settings and
+  // result survive "Restore my draft" untouched.
+  return <>
+    <div className="ss-mirror-panel tryon-panel" data-shipsite-sample="true">
+      <h2 className="tryon-panel-title">Free overlay example</h2>
+      <p className="tryon-empty-hint">An illustrated try-on, drawn here in your browser. Nothing uploads.</p>
+      <button className="ss-secondary" type="button" onClick={restore}>Restore my draft</button>
+      <div className="tryon-fields">
+        {([["Width", fitW, setFitW, 30, 110], ["Vertical position", fitY, setFitY, 5, 60], ["Opacity", fitO, setFitO, 50, 100]] as const).map(([label, value, set, min, max]) => (
+          <label key={label}>{label} · {value}%<input className="ss-field-control" type="range" value={value} min={min} max={max} onChange={e => set(Number(e.target.value))} /></label>
+        ))}
+      </div>
+    </div>
+    <div className="ss-mirror-panel tryon-panel tryon-result-panel" data-shipsite-sample="true">
+      <h2 className="tryon-panel-title">Example result</h2>
+      <div className="tryon-screen tryon-result">
+        {url && <img src={url} alt="Before and after: the striped top overlaid on the illustration" />}
+        {busy && !failed && <p role="status">Drawing…</p>}
+        {failed && <div role="alert">Could not export PNG. <button type="button" className="ss-secondary" onClick={() => setRetry(n => n + 1)}>Retry export</button></div>}
+        {url && <a className="ss-secondary" href={url} download="free-overlay-example.png">Download example PNG</a>}
+      </div>
+    </div>
+  </>;
 }
